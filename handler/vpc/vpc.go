@@ -361,6 +361,7 @@ type VpcPeeringConnectionType string
 const (
 	VpcPeeringConnectionTypeAWSTgwVpcAttachment     VpcPeeringConnectionType = "aws-tgw-vpc-attachment"
 	VpcPeeringConnectionTypeAWSVpcPeeringConnection VpcPeeringConnectionType = "aws-vpc-peering-connection"
+	VpcPeeringConnectionTypeAzureVhubVnetConnection VpcPeeringConnectionType = "azure-vhub-vnet-connection"
 	VpcPeeringConnectionTypeAzureVnetPeering        VpcPeeringConnectionType = "azure-vnet-peering"
 	VpcPeeringConnectionTypeDoVpcPeering            VpcPeeringConnectionType = "do-vpc-peering"
 	VpcPeeringConnectionTypeGoogleVpcPeering        VpcPeeringConnectionType = "google-vpc-peering"
@@ -368,7 +369,7 @@ const (
 )
 
 func VpcPeeringConnectionTypeChoices() []string {
-	return []string{"aws-tgw-vpc-attachment", "aws-vpc-peering-connection", "azure-vnet-peering", "do-vpc-peering", "google-vpc-peering", "upcloud-vpc-peering"}
+	return []string{"aws-tgw-vpc-attachment", "aws-vpc-peering-connection", "azure-vhub-vnet-connection", "azure-vnet-peering", "do-vpc-peering", "google-vpc-peering", "upcloud-vpc-peering"}
 }
 
 // VpcPeeringConnectionUpdateIn VpcPeeringConnectionUpdateRequestBody
