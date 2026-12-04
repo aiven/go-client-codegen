@@ -14,7 +14,7 @@ type Handler interface {
 	// Deprecated: BillingGroupCreate create a billing group
 	// POST /v1/billing-group
 	// https://api.aiven.io/doc/#tag/BillingGroup/operation/BillingGroupCreate
-	BillingGroupCreate(ctx context.Context, in *BillingGroupCreateIn) (*BillingGroupCreateOut, error)
+	BillingGroupCreate(ctx context.Context) (*BillingGroupCreateOut, error)
 
 	// BillingGroupCreditsClaim claim a credit code
 	// POST /v1/billing-group/{billing_group_id}/credits
@@ -81,7 +81,7 @@ type Handler interface {
 	// Deprecated: BillingGroupUpdate update billing group
 	// PUT /v1/billing-group/{billing_group_id}
 	// https://api.aiven.io/doc/#tag/BillingGroup/operation/BillingGroupUpdate
-	BillingGroupUpdate(ctx context.Context, billingGroupId string, in *BillingGroupUpdateIn) (*BillingGroupUpdateOut, error)
+	BillingGroupUpdate(ctx context.Context, billingGroupId string) (*BillingGroupUpdateOut, error)
 }
 
 // doer http client
@@ -97,9 +97,9 @@ type BillingGroupHandler struct {
 	doer doer
 }
 
-func (h *BillingGroupHandler) BillingGroupCreate(ctx context.Context, in *BillingGroupCreateIn) (*BillingGroupCreateOut, error) {
+func (h *BillingGroupHandler) BillingGroupCreate(ctx context.Context) (*BillingGroupCreateOut, error) {
 	path := fmt.Sprintf("/v1/billing-group")
-	b, err := h.doer.Do(ctx, "BillingGroupCreate", "POST", path, in)
+	b, err := h.doer.Do(ctx, "BillingGroupCreate", "POST", path, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -229,9 +229,9 @@ func (h *BillingGroupHandler) BillingGroupProjectsAssign(ctx context.Context, bi
 	_, err := h.doer.Do(ctx, "BillingGroupProjectsAssign", "POST", path, nil)
 	return err
 }
-func (h *BillingGroupHandler) BillingGroupUpdate(ctx context.Context, billingGroupId string, in *BillingGroupUpdateIn) (*BillingGroupUpdateOut, error) {
+func (h *BillingGroupHandler) BillingGroupUpdate(ctx context.Context, billingGroupId string) (*BillingGroupUpdateOut, error) {
 	path := fmt.Sprintf("/v1/billing-group/%s", url.PathEscape(billingGroupId))
-	b, err := h.doer.Do(ctx, "BillingGroupUpdate", "PUT", path, in)
+	b, err := h.doer.Do(ctx, "BillingGroupUpdate", "PUT", path, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -243,9 +243,6 @@ func (h *BillingGroupHandler) BillingGroupUpdate(ctx context.Context, billingGro
 	return &out.BillingGroup, nil
 }
 
-type BillingContactEmailIn struct {
-	Email string `json:"email"` // User email address
-}
 type BillingContactEmailOut struct {
 	Email string `json:"email"` // User email address
 }
@@ -270,32 +267,8 @@ func BillingCurrencyTypeChoices() []string {
 	return []string{"AUD", "CAD", "CHF", "DKK", "EUR", "GBP", "JPY", "NOK", "NZD", "SEK", "SGD", "USD"}
 }
 
-type BillingEmailIn struct {
-	Email string `json:"email"` // User email address
-}
 type BillingEmailOut struct {
 	Email string `json:"email"` // User email address
-}
-
-// BillingGroupCreateIn BillingGroupCreateRequestBody
-type BillingGroupCreateIn struct {
-	AccountId            *string                  `json:"account_id,omitempty"`              // Account ID
-	AddressLines         *[]string                `json:"address_lines,omitempty"`           // Address lines
-	BillingAddressId     *string                  `json:"billing_address_id,omitempty"`      // Address ID
-	BillingContactEmails *[]BillingContactEmailIn `json:"billing_contact_emails,omitempty"`  // List of billing groups contact email addresses
-	BillingCurrency      BillingCurrencyType      `json:"billing_currency,omitempty"`        // Billing currency
-	BillingEmails        *[]BillingEmailIn        `json:"billing_emails,omitempty"`          // List of project billing email addresses
-	BillingExtraText     *string                  `json:"billing_extra_text,omitempty"`      // Extra text to be included in all project invoices, e.g. purchase order or cost center number
-	BillingGroupName     string                   `json:"billing_group_name"`                // Billing group name
-	CardId               *string                  `json:"card_id,omitempty"`                 // Credit card ID
-	City                 *string                  `json:"city,omitempty"`                    // Address city
-	Company              *string                  `json:"company,omitempty"`                 // Name of a company
-	CopyFromBillingGroup *string                  `json:"copy_from_billing_group,omitempty"` // Billing group ID
-	CountryCode          *string                  `json:"country_code,omitempty"`            // Two letter country code for billing country
-	ShippingAddressId    *string                  `json:"shipping_address_id,omitempty"`     // Address ID
-	State                *string                  `json:"state,omitempty"`                   // Address state or province
-	VatId                *string                  `json:"vat_id,omitempty"`                  // EU VAT Identification Number
-	ZipCode              *string                  `json:"zip_code,omitempty"`                // Address zip code
 }
 
 // BillingGroupCreateOut Billing group information
@@ -406,26 +379,6 @@ const (
 
 func BillingGroupStateTypeChoices() []string {
 	return []string{"active", "deleted"}
-}
-
-// BillingGroupUpdateIn BillingGroupUpdateRequestBody
-type BillingGroupUpdateIn struct {
-	AccountId            *string                  `json:"account_id,omitempty"`             // Account ID
-	AddressLines         *[]string                `json:"address_lines,omitempty"`          // Address lines
-	BillingAddressId     *string                  `json:"billing_address_id,omitempty"`     // Address ID
-	BillingContactEmails *[]BillingContactEmailIn `json:"billing_contact_emails,omitempty"` // List of billing groups contact email addresses
-	BillingCurrency      BillingCurrencyType      `json:"billing_currency,omitempty"`       // Billing currency
-	BillingEmails        *[]BillingEmailIn        `json:"billing_emails,omitempty"`         // List of project billing email addresses
-	BillingExtraText     *string                  `json:"billing_extra_text,omitempty"`     // Extra text to be included in all project invoices, e.g. purchase order or cost center number
-	BillingGroupName     *string                  `json:"billing_group_name,omitempty"`     // Billing group name
-	CardId               *string                  `json:"card_id,omitempty"`                // Credit card ID
-	City                 *string                  `json:"city,omitempty"`                   // Address city
-	Company              *string                  `json:"company,omitempty"`                // Name of a company
-	CountryCode          *string                  `json:"country_code,omitempty"`           // Two letter country code for billing country
-	ShippingAddressId    *string                  `json:"shipping_address_id,omitempty"`    // Address ID
-	State                *string                  `json:"state,omitempty"`                  // Address state or province
-	VatId                *string                  `json:"vat_id,omitempty"`                 // EU VAT Identification Number
-	ZipCode              *string                  `json:"zip_code,omitempty"`               // Address zip code
 }
 
 // BillingGroupUpdateOut Billing group information

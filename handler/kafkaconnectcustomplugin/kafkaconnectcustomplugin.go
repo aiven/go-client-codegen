@@ -21,7 +21,7 @@ type Handler interface {
 	// https://api.aiven.io/doc/#tag/Kafka_Connect_Custom_Plugins/operation/KafkaConnectCustomPluginClassList
 	KafkaConnectCustomPluginClassList(ctx context.Context, organizationId string) ([]PluginClasseOut, error)
 
-	// KafkaConnectCustomPluginClassListByName list connector classes for a plugin, deduplicated by retaining the class from the latest non-deleted file version (by semver)
+	// KafkaConnectCustomPluginClassListByName list plugin classes for a plugin, deduplicated by retaining the class from the latest non-deleted file version (by semver)
 	// GET /v1/organization/{organization_id}/kafka-connect/custom-plugins/{plugin_name}/classes
 	// https://api.aiven.io/doc/#tag/Kafka_Connect_Custom_Plugins/operation/KafkaConnectCustomPluginClassListByName
 	KafkaConnectCustomPluginClassListByName(ctx context.Context, organizationId string, pluginName string) ([]PluginClasseOut, error)
@@ -310,8 +310,8 @@ type KafkaConnectCustomPluginClassGetOut struct {
 	CreatedBy       string          `json:"created_by"`            // Email address of the user who created this entity.
 	Description     *string         `json:"description,omitempty"` // Optional user-provided description of the plugin class.
 	DocUrl          *string         `json:"doc_url,omitempty"`     // URL to the plugin class documentation.
-	PluginClass     string          `json:"plugin_class"`          // Fully qualified connector class name. Immutable after creation.
-	PluginClassType PluginClassType `json:"plugin_class_type"`     // Type of plugin class: source, sink, transformation.
+	PluginClass     string          `json:"plugin_class"`          // Fully qualified plugin class name. Immutable after creation.
+	PluginClassType PluginClassType `json:"plugin_class_type"`     // Type of plugin class: source, sink, transformation, predicate, converter, header_converter.
 	Title           string          `json:"title"`                 // Human-readable plugin class title.
 	UpdatedAt       time.Time       `json:"updated_at"`            // Last update timestamp in ISO 8601 format, always in UTC.
 	UpdatedBy       *string         `json:"updated_by,omitempty"`  // Email address of the user who last updated this entity.
@@ -332,8 +332,8 @@ type KafkaConnectCustomPluginClassUpdateOut struct {
 	CreatedBy       string          `json:"created_by"`            // Email address of the user who created this entity.
 	Description     *string         `json:"description,omitempty"` // Optional user-provided description of the plugin class.
 	DocUrl          *string         `json:"doc_url,omitempty"`     // URL to the plugin class documentation.
-	PluginClass     string          `json:"plugin_class"`          // Fully qualified connector class name. Immutable after creation.
-	PluginClassType PluginClassType `json:"plugin_class_type"`     // Type of plugin class: source, sink, transformation.
+	PluginClass     string          `json:"plugin_class"`          // Fully qualified plugin class name. Immutable after creation.
+	PluginClassType PluginClassType `json:"plugin_class_type"`     // Type of plugin class: source, sink, transformation, predicate, converter, header_converter.
 	Title           string          `json:"title"`                 // Human-readable plugin class title.
 	UpdatedAt       time.Time       `json:"updated_at"`            // Last update timestamp in ISO 8601 format, always in UTC.
 	UpdatedBy       *string         `json:"updated_by,omitempty"`  // Email address of the user who last updated this entity.
@@ -443,13 +443,16 @@ type KafkaConnectCustomPluginUpdateOut struct {
 type PluginClassType string
 
 const (
-	PluginClassTypeSink           PluginClassType = "sink"
-	PluginClassTypeSource         PluginClassType = "source"
-	PluginClassTypeTransformation PluginClassType = "transformation"
+	PluginClassTypeConverter       PluginClassType = "converter"
+	PluginClassTypeHeaderConverter PluginClassType = "header_converter"
+	PluginClassTypePredicate       PluginClassType = "predicate"
+	PluginClassTypeSink            PluginClassType = "sink"
+	PluginClassTypeSource          PluginClassType = "source"
+	PluginClassTypeTransformation  PluginClassType = "transformation"
 )
 
 func PluginClassTypeChoices() []string {
-	return []string{"sink", "source", "transformation"}
+	return []string{"converter", "header_converter", "predicate", "sink", "source", "transformation"}
 }
 
 type PluginClasseOut struct {
@@ -458,8 +461,8 @@ type PluginClasseOut struct {
 	CreatedBy       string          `json:"created_by"`            // Email address of the user who created this entity.
 	Description     *string         `json:"description,omitempty"` // Optional user-provided description of the plugin class.
 	DocUrl          *string         `json:"doc_url,omitempty"`     // URL to the plugin class documentation.
-	PluginClass     string          `json:"plugin_class"`          // Fully qualified connector class name. Immutable after creation.
-	PluginClassType PluginClassType `json:"plugin_class_type"`     // Type of plugin class: source, sink, transformation.
+	PluginClass     string          `json:"plugin_class"`          // Fully qualified plugin class name. Immutable after creation.
+	PluginClassType PluginClassType `json:"plugin_class_type"`     // Type of plugin class: source, sink, transformation, predicate, converter, header_converter.
 	Title           string          `json:"title"`                 // Human-readable plugin class title.
 	UpdatedAt       time.Time       `json:"updated_at"`            // Last update timestamp in ISO 8601 format, always in UTC.
 	UpdatedBy       *string         `json:"updated_by,omitempty"`  // Email address of the user who last updated this entity.

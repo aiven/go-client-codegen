@@ -664,6 +664,11 @@ func (h *ServiceHandler) ServiceIntegrationUpdate(ctx context.Context, project s
 func ServiceListIncludeSecrets(includeSecrets bool) [2]string {
 	return [2]string{"include_secrets", fmt.Sprintf("%t", includeSecrets)}
 }
+
+// ServiceListViewType How much of each service to return. full (default) returns every field. basic returns what a list of services shows, without secrets. It leaves out acl, backups, cloud_references, components, connection_info, connection_pools, databases, kafka_acl, schema_registry_acl, service_type_description, service_uri_params, tech_emails, topics, users and the user config fields that hold secrets. Integrations have no user config or status. service_uri has its password redacted. Both views warn about Kafka users with expiring certificates in service_notifications. basic can't be combined with include_secrets=true.
+func ServiceListViewType(viewType ViewType) [2]string {
+	return [2]string{"view", fmt.Sprintf("%s", viewType)}
+}
 func (h *ServiceHandler) ServiceList(ctx context.Context, project string, query ...[2]string) ([]ServiceOut, error) {
 	path := fmt.Sprintf("/v1/project/%s/service", url.PathEscape(project))
 	b, err := h.doer.Do(ctx, "ServiceList", "GET", path, nil, query...)
@@ -1025,11 +1030,6 @@ func ControlledSwitchoverStateTypeChoices() []string {
 	return []string{"COMPLETED", "COMPLETED_EARLY", "INACTIVE", "PENDING", "RUNNING", "SCHEDULED"}
 }
 
-// CreateSearchableSnapshotIn Move indices to a searchable snaphshot
-type CreateSearchableSnapshotIn struct {
-	Indices string `json:"indices"` // The indices to move to a searchable snapshot. Use , to create a list of indexes, * to specify an index pattern, and - to exclude certain indexes.
-}
-
 // CreateUserBackupIn Payload to be used with create_user_backup
 type CreateUserBackupIn struct {
 	BackupName string `json:"backup_name"` // The output file name.
@@ -1186,6 +1186,7 @@ const (
 	IntegrationTypeClickhouseCredentials             IntegrationType = "clickhouse_credentials"
 	IntegrationTypeClickhouseKafka                   IntegrationType = "clickhouse_kafka"
 	IntegrationTypeClickhousePostgresql              IntegrationType = "clickhouse_postgresql"
+	IntegrationTypeContextCatalogPostgresql          IntegrationType = "context_catalog_postgresql"
 	IntegrationTypeDashboard                         IntegrationType = "dashboard"
 	IntegrationTypeDatadog                           IntegrationType = "datadog"
 	IntegrationTypeDatahubMetadataIngestion          IntegrationType = "datahub_metadata_ingestion"
@@ -1232,7 +1233,7 @@ const (
 )
 
 func IntegrationTypeChoices() []string {
-	return []string{"alert_triage_kafka", "alertmanager", "application_service_credential", "autoscaler", "autoscaler_service", "caching", "clickhouse_credentials", "clickhouse_kafka", "clickhouse_postgresql", "dashboard", "datadog", "datahub_metadata_ingestion", "datasource", "disaster_recovery", "external_aws_cloudwatch_logs", "external_aws_cloudwatch_metrics", "external_elasticsearch_logs", "external_google_cloud_logging", "external_opensearch_logs", "flink", "flink_external_bigquery", "flink_external_kafka", "flink_external_postgresql", "internal_connectivity", "jolokia", "kafka_connect", "kafka_connect_postgresql", "kafka_inkless_postgresql", "kafka_logs", "kafka_mirrormaker", "logs", "metrics", "opensearch_cross_cluster_replication", "opensearch_cross_cluster_search", "opentelemetry", "pg_for_analytics_credentials", "postgresql_clickhouse_cdc", "prometheus", "read_replica", "rsyslog", "schema_registry_proxy", "service_composition", "stresstester", "thanos_distributed_query", "thanos_migrate", "thanos_object_storage", "thanoscompactor", "thanosquery", "thanosruler", "thanosstore", "vector", "vmalert"}
+	return []string{"alert_triage_kafka", "alertmanager", "application_service_credential", "autoscaler", "autoscaler_service", "caching", "clickhouse_credentials", "clickhouse_kafka", "clickhouse_postgresql", "context_catalog_postgresql", "dashboard", "datadog", "datahub_metadata_ingestion", "datasource", "disaster_recovery", "external_aws_cloudwatch_logs", "external_aws_cloudwatch_metrics", "external_elasticsearch_logs", "external_google_cloud_logging", "external_opensearch_logs", "flink", "flink_external_bigquery", "flink_external_kafka", "flink_external_postgresql", "internal_connectivity", "jolokia", "kafka_connect", "kafka_connect_postgresql", "kafka_inkless_postgresql", "kafka_logs", "kafka_mirrormaker", "logs", "metrics", "opensearch_cross_cluster_replication", "opensearch_cross_cluster_search", "opentelemetry", "pg_for_analytics_credentials", "postgresql_clickhouse_cdc", "prometheus", "read_replica", "rsyslog", "schema_registry_proxy", "service_composition", "stresstester", "thanos_distributed_query", "thanos_migrate", "thanos_object_storage", "thanoscompactor", "thanosquery", "thanosruler", "thanosstore", "vector", "vmalert"}
 }
 
 type IntegrationTypeOut struct {
@@ -1436,11 +1437,13 @@ func MasterLinkStatusTypeChoices() []string {
 
 // MetadataOut Notification metadata
 type MetadataOut struct {
-	EndOfLifeHelpArticleUrl *string    `json:"end_of_life_help_article_url,omitempty"` // Link to the help article
-	EndOfLifePolicyUrl      *string    `json:"end_of_life_policy_url,omitempty"`       // Link to the help article
-	ServiceEndOfLifeTime    *time.Time `json:"service_end_of_life_time,omitempty"`     // Timestamp in ISO 8601 format, always in UTC
-	UpgradeToServiceType    *string    `json:"upgrade_to_service_type,omitempty"`      // If the customer takes no action, the service is updated to this service type when end of life is reached on the Aiven platform. If it is the same as the service type, the platform only upgrades the version.
-	UpgradeToVersion        *string    `json:"upgrade_to_version,omitempty"`           // The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action
+	EndOfLifeHelpArticleUrl       *string    `json:"end_of_life_help_article_url,omitempty"`       // Link to the help article
+	EndOfLifePolicyUrl            *string    `json:"end_of_life_policy_url,omitempty"`             // Link to the help article
+	ExpiringCertNotValidAfterTime *time.Time `json:"expiring_cert_not_valid_after_time,omitempty"` // Validity end time (ISO8601) of the earliest expiring certificate of the service's users
+	ServiceEndOfLifeTime          *time.Time `json:"service_end_of_life_time,omitempty"`           // Timestamp in ISO 8601 format, always in UTC
+	UpgradeToServiceType          *string    `json:"upgrade_to_service_type,omitempty"`            // If the customer takes no action, the service is updated to this service type when end of life is reached on the Aiven platform. If it is the same as the service type, the platform only upgrades the version.
+	UpgradeToVersion              *string    `json:"upgrade_to_version,omitempty"`                 // The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action
+	Usernames                     []string   `json:"usernames,omitempty"`                          // Service users with an expiring certificate
 }
 type MethodType string
 
@@ -2196,10 +2199,11 @@ type ServiceNotificationType string
 const (
 	ServiceNotificationTypeServiceEndOfLife         ServiceNotificationType = "service_end_of_life"
 	ServiceNotificationTypeServicePoweredOffRemoval ServiceNotificationType = "service_powered_off_removal"
+	ServiceNotificationTypeServiceUserCertExpiring  ServiceNotificationType = "service_user_cert_expiring"
 )
 
 func ServiceNotificationTypeChoices() []string {
-	return []string{"service_end_of_life", "service_powered_off_removal"}
+	return []string{"service_end_of_life", "service_powered_off_removal", "service_user_cert_expiring"}
 }
 
 type ServiceOut struct {
@@ -2279,13 +2283,12 @@ func ServiceStateTypeChoices() []string {
 
 // ServiceTaskCreateIn ServiceTaskCreateRequestBody
 type ServiceTaskCreateIn struct {
-	CreateSearchableSnapshot *CreateSearchableSnapshotIn `json:"create_searchable_snapshot,omitempty"` // Move indices to a searchable snaphshot
-	CreateUserBackup         *CreateUserBackupIn         `json:"create_user_backup,omitempty"`         // Payload to be used with create_user_backup
-	DatasetImport            *DatasetImportIn            `json:"dataset_import,omitempty"`             // Payload to be used with dataset_import
-	MigrationCheck           *MigrationCheckIn           `json:"migration_check,omitempty"`            // Payload to be used with migration_check
-	TargetVersion            *string                     `json:"target_version,omitempty"`             // Deprecated! Use 'upgrade_check' field
-	TaskType                 TaskType                    `json:"task_type"`                            // Service task type
-	UpgradeCheck             *UpgradeCheckIn             `json:"upgrade_check,omitempty"`              // Payload to be used with upgrade_check
+	CreateUserBackup *CreateUserBackupIn `json:"create_user_backup,omitempty"` // Payload to be used with create_user_backup
+	DatasetImport    *DatasetImportIn    `json:"dataset_import,omitempty"`     // Payload to be used with dataset_import
+	MigrationCheck   *MigrationCheckIn   `json:"migration_check,omitempty"`    // Payload to be used with migration_check
+	TargetVersion    *string             `json:"target_version,omitempty"`     // Deprecated! Use 'upgrade_check' field
+	TaskType         TaskType            `json:"task_type"`                    // Service task type
+	UpgradeCheck     *UpgradeCheckIn     `json:"upgrade_check,omitempty"`      // Payload to be used with upgrade_check
 }
 
 // ServiceTaskCreateOut Task info
@@ -2586,15 +2589,14 @@ type StateOut struct {
 type TaskType string
 
 const (
-	TaskTypeCreateSearchableSnapshot TaskType = "create_searchable_snapshot"
-	TaskTypeCreateUserBackup         TaskType = "create_user_backup"
-	TaskTypeDatasetImport            TaskType = "dataset_import"
-	TaskTypeMigrationCheck           TaskType = "migration_check"
-	TaskTypeUpgradeCheck             TaskType = "upgrade_check"
+	TaskTypeCreateUserBackup TaskType = "create_user_backup"
+	TaskTypeDatasetImport    TaskType = "dataset_import"
+	TaskTypeMigrationCheck   TaskType = "migration_check"
+	TaskTypeUpgradeCheck     TaskType = "upgrade_check"
 )
 
 func TaskTypeChoices() []string {
-	return []string{"create_searchable_snapshot", "create_user_backup", "dataset_import", "migration_check", "upgrade_check"}
+	return []string{"create_user_backup", "dataset_import", "migration_check", "upgrade_check"}
 }
 
 type TechEmailIn struct {
@@ -2700,6 +2702,17 @@ type ValkeyOut struct {
 	ServicePlans           []ServicePlanOut `json:"service_plans"`                      // List of plans available for this type of service
 	UserConfigSchema       map[string]any   `json:"user_config_schema"`                 // JSON-Schema for the 'user_config' properties
 }
+type ViewType string
+
+const (
+	ViewTypeBasic ViewType = "basic"
+	ViewTypeFull  ViewType = "full"
+)
+
+func ViewTypeChoices() []string {
+	return []string{"basic", "full"}
+}
+
 type VisibleUntilType string
 
 const (
