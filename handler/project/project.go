@@ -46,7 +46,7 @@ type Handler interface {
 	// Required roles or permissions: project:services:read
 	ProjectGet(ctx context.Context, project string) (*ProjectGetOut, error)
 
-	// ProjectGetEventLogs get project event log entries
+	// Deprecated: ProjectGetEventLogs get project event log entries
 	// GET /v1/project/{project}/events
 	// https://api.aiven.io/doc/#tag/Project/operation/ProjectGetEventLogs
 	// Required roles or permissions: project:audit_logs:read

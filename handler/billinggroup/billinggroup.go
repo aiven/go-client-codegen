@@ -33,7 +33,7 @@ type Handler interface {
 	// https://api.aiven.io/doc/#tag/BillingGroup/operation/BillingGroupDelete
 	BillingGroupDelete(ctx context.Context, billingGroupId string) error
 
-	// BillingGroupEventList list billing group events
+	// Deprecated: BillingGroupEventList list billing group events
 	// GET /v1/billing-group/{billing_group_id}/events
 	// https://api.aiven.io/doc/#tag/BillingGroup/operation/BillingGroupEventList
 	// Required roles or permissions: developer, operator, read_only
