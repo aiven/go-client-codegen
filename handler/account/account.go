@@ -31,7 +31,7 @@ type Handler interface {
 	// https://api.aiven.io/doc/#tag/Account/operation/AccountDelete
 	AccountDelete(ctx context.Context, accountId string) error
 
-	// AccountEventList list account events
+	// Deprecated: AccountEventList list account events
 	// GET /v1/account/{account_id}/events
 	// https://api.aiven.io/doc/#tag/Account/operation/AccountEventList
 	AccountEventList(ctx context.Context, accountId string) ([]EventOut, error)
@@ -89,7 +89,7 @@ type Handler interface {
 	// Deprecated: AccountUsersSearch list/search users who are members of any team on this account
 	// POST /v1/account/{account_id}/users/search
 	// https://api.aiven.io/doc/#tag/Account/operation/AccountUsersSearch
-	AccountUsersSearch(ctx context.Context, accountId string, in *AccountUsersSearchIn) ([]UserOut, error)
+	AccountUsersSearch(ctx context.Context, accountId string) ([]UserOut, error)
 }
 
 // doer http client
@@ -284,9 +284,9 @@ func (h *AccountHandler) AccountUserTeamsList(ctx context.Context, accountId str
 	}
 	return out.Teams, nil
 }
-func (h *AccountHandler) AccountUsersSearch(ctx context.Context, accountId string, in *AccountUsersSearchIn) ([]UserOut, error) {
+func (h *AccountHandler) AccountUsersSearch(ctx context.Context, accountId string) ([]UserOut, error) {
 	path := fmt.Sprintf("/v1/account/%s/users/search", url.PathEscape(accountId))
-	b, err := h.doer.Do(ctx, "AccountUsersSearch", "POST", path, in)
+	b, err := h.doer.Do(ctx, "AccountUsersSearch", "POST", path, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -469,13 +469,6 @@ type AccountUserTeamsListOut struct {
 	TeamId      string `json:"team_id"`      // Team ID
 	TeamName    string `json:"team_name"`    // Team name
 }
-
-// AccountUsersSearchIn AccountUsersSearchRequestBody
-type AccountUsersSearchIn struct {
-	Limit   *int        `json:"limit,omitempty"`    // Maximum number of results to return
-	OrderBy OrderByType `json:"order_by,omitempty"` // Sorting criteria; desc is descending order and asc ascending
-	Query   *string     `json:"query,omitempty"`    // Very simple filtering is used; a single word is recommended
-}
 type BillingContactEmailOut struct {
 	Email string `json:"email"` // User email address
 }
@@ -595,21 +588,6 @@ const (
 
 func MemberTypeChoices() []string {
 	return []string{"admin", "application:access:connect", "developer", "operator", "organization:app_users:write", "organization:billing:read", "organization:billing:write", "organization:domains:write", "organization:event_logs:read", "organization:groups:read", "organization:groups:write", "organization:networking:read", "organization:networking:write", "organization:projects:write", "organization:sustainability:read", "organization:users:read", "organization:users:write", "project:ai_gateway_keys:read", "project:ai_gateway_keys:write", "project:audit_logs:read", "project:event_logs:read", "project:integrations:read", "project:integrations:write", "project:networking:read", "project:networking:write", "project:permissions:read", "project:services:read", "project:services:write", "read_only", "role:organization:admin", "role:project:admin", "role:project:manager", "role:project:read", "role:services:maintenance", "role:services:recover", "service:configuration:write", "service:data:write", "service:logs:read", "service:metrics:read", "service:secrets:read", "service:users:write"}
-}
-
-type OrderByType string
-
-const (
-	OrderByTypeRealNameAsc   OrderByType = "real_name:asc"
-	OrderByTypeRealNameDesc  OrderByType = "real_name:desc"
-	OrderByTypeUserEmailAsc  OrderByType = "user_email:asc"
-	OrderByTypeUserEmailDesc OrderByType = "user_email:desc"
-	OrderByTypeUserIdAsc     OrderByType = "user_id:asc"
-	OrderByTypeUserIdDesc    OrderByType = "user_id:desc"
-)
-
-func OrderByTypeChoices() []string {
-	return []string{"real_name:asc", "real_name:desc", "user_email:asc", "user_email:desc", "user_id:asc", "user_id:desc"}
 }
 
 type PaymentMethodType string

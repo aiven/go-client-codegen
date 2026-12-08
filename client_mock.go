@@ -2800,8 +2800,8 @@ func (_c *MockClient_AccountUserTeamsList_Call) RunAndReturn(run func(ctx contex
 }
 
 // AccountUsersSearch provides a mock function for the type MockClient
-func (_mock *MockClient) AccountUsersSearch(ctx context.Context, accountId string, in *account.AccountUsersSearchIn) ([]account.UserOut, error) {
-	ret := _mock.Called(ctx, accountId, in)
+func (_mock *MockClient) AccountUsersSearch(ctx context.Context, accountId string) ([]account.UserOut, error) {
+	ret := _mock.Called(ctx, accountId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for AccountUsersSearch")
@@ -2809,18 +2809,18 @@ func (_mock *MockClient) AccountUsersSearch(ctx context.Context, accountId strin
 
 	var r0 []account.UserOut
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *account.AccountUsersSearchIn) ([]account.UserOut, error)); ok {
-		return returnFunc(ctx, accountId, in)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ([]account.UserOut, error)); ok {
+		return returnFunc(ctx, accountId)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *account.AccountUsersSearchIn) []account.UserOut); ok {
-		r0 = returnFunc(ctx, accountId, in)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) []account.UserOut); ok {
+		r0 = returnFunc(ctx, accountId)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]account.UserOut)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *account.AccountUsersSearchIn) error); ok {
-		r1 = returnFunc(ctx, accountId, in)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = returnFunc(ctx, accountId)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -2835,12 +2835,11 @@ type MockClient_AccountUsersSearch_Call struct {
 // AccountUsersSearch is a helper method to define mock.On call
 //   - ctx context.Context
 //   - accountId string
-//   - in *account.AccountUsersSearchIn
-func (_e *MockClient_Expecter) AccountUsersSearch(ctx interface{}, accountId interface{}, in interface{}) *MockClient_AccountUsersSearch_Call {
-	return &MockClient_AccountUsersSearch_Call{Call: _e.mock.On("AccountUsersSearch", ctx, accountId, in)}
+func (_e *MockClient_Expecter) AccountUsersSearch(ctx interface{}, accountId interface{}) *MockClient_AccountUsersSearch_Call {
+	return &MockClient_AccountUsersSearch_Call{Call: _e.mock.On("AccountUsersSearch", ctx, accountId)}
 }
 
-func (_c *MockClient_AccountUsersSearch_Call) Run(run func(ctx context.Context, accountId string, in *account.AccountUsersSearchIn)) *MockClient_AccountUsersSearch_Call {
+func (_c *MockClient_AccountUsersSearch_Call) Run(run func(ctx context.Context, accountId string)) *MockClient_AccountUsersSearch_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -2850,14 +2849,9 @@ func (_c *MockClient_AccountUsersSearch_Call) Run(run func(ctx context.Context, 
 		if args[1] != nil {
 			arg1 = args[1].(string)
 		}
-		var arg2 *account.AccountUsersSearchIn
-		if args[2] != nil {
-			arg2 = args[2].(*account.AccountUsersSearchIn)
-		}
 		run(
 			arg0,
 			arg1,
-			arg2,
 		)
 	})
 	return _c
@@ -2868,7 +2862,7 @@ func (_c *MockClient_AccountUsersSearch_Call) Return(userOuts []account.UserOut,
 	return _c
 }
 
-func (_c *MockClient_AccountUsersSearch_Call) RunAndReturn(run func(ctx context.Context, accountId string, in *account.AccountUsersSearchIn) ([]account.UserOut, error)) *MockClient_AccountUsersSearch_Call {
+func (_c *MockClient_AccountUsersSearch_Call) RunAndReturn(run func(ctx context.Context, accountId string) ([]account.UserOut, error)) *MockClient_AccountUsersSearch_Call {
 	_c.Call.Return(run)
 	return _c
 }
