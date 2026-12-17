@@ -52,6 +52,12 @@ type Handler interface {
 	// Required roles or permissions: service:data:write
 	ServiceClickHouseQueryStats(ctx context.Context, project string, serviceName string, query ...[2]string) ([]ServiceClickHouseQueryStatsOut, error)
 
+	// ServiceClickHouseRoleList list all roles
+	// GET /v1/project/{project}/service/{service_name}/clickhouse/role
+	// https://api.aiven.io/doc/#tag/Service:_ClickHouse/operation/ServiceClickHouseRoleList
+	// Required roles or permissions: read_only, service:data:write
+	ServiceClickHouseRoleList(ctx context.Context, project string, serviceName string) ([]ServiceClickHouseRoleListOut, error)
+
 	// ServiceClickHouseTieredStorageSummary get the ClickHouse tiered storage summary
 	// GET /v1/project/{project}/service/{service_name}/clickhouse/tiered-storage/summary
 	// https://api.aiven.io/doc/#tag/Service:_ClickHouse/operation/ServiceClickHouseTieredStorageSummary
@@ -179,6 +185,19 @@ func (h *ClickHouseHandler) ServiceClickHouseQueryStats(ctx context.Context, pro
 		return nil, err
 	}
 	return out.Queries, nil
+}
+func (h *ClickHouseHandler) ServiceClickHouseRoleList(ctx context.Context, project string, serviceName string) ([]ServiceClickHouseRoleListOut, error) {
+	path := fmt.Sprintf("/v1/project/%s/service/%s/clickhouse/role", url.PathEscape(project), url.PathEscape(serviceName))
+	b, err := h.doer.Do(ctx, "ServiceClickHouseRoleList", "GET", path, nil)
+	if err != nil {
+		return nil, err
+	}
+	out := new(serviceClickHouseRoleListOut)
+	err = json.Unmarshal(b, out)
+	if err != nil {
+		return nil, err
+	}
+	return out.Roles, nil
 }
 func (h *ClickHouseHandler) ServiceClickHouseTieredStorageSummary(ctx context.Context, project string, serviceName string) (*ServiceClickHouseTieredStorageSummaryOut, error) {
 	path := fmt.Sprintf("/v1/project/%s/service/%s/clickhouse/tiered-storage/summary", url.PathEscape(project), url.PathEscape(serviceName))
@@ -334,6 +353,17 @@ type ServiceClickHouseQueryStatsOut struct {
 	StddevTime *int     `json:"stddev_time,omitempty"` // Query duration standard deviation in milliseconds
 	TotalTime  *int     `json:"total_time,omitempty"`  // Total duration of all calls in milliseconds
 }
+type ServiceClickHouseRoleListOut struct {
+	Name       string         `json:"name"`       // Role name
+	Privileges []PrivilegeOut `json:"privileges"` // Role privileges
+	Roles      []struct {
+		IsDefault       bool   `json:"is_default"`        // Is default
+		Name            string `json:"name"`              // Role name
+		Uuid            string `json:"uuid"`              // Role uuid
+		WithAdminOption bool   `json:"with_admin_option"` // With admin option
+	} `json:"roles"` // Role roles
+	Uuid string `json:"uuid"` // Role uuid
+}
 
 // ServiceClickHouseTieredStorageSummaryOut ServiceClickHouseTieredStorageSummaryResponse
 type ServiceClickHouseTieredStorageSummaryOut struct {
@@ -403,6 +433,11 @@ type serviceClickHousePasswordResetOut struct {
 // serviceClickHouseQueryStatsOut ServiceClickHouseQueryStatsResponse
 type serviceClickHouseQueryStatsOut struct {
 	Queries []ServiceClickHouseQueryStatsOut `json:"queries"` // List of query statistics
+}
+
+// serviceClickHouseRoleListOut ServiceClickHouseRoleListResponse
+type serviceClickHouseRoleListOut struct {
+	Roles []ServiceClickHouseRoleListOut `json:"roles"` // List of roles
 }
 
 // serviceClickHouseUserCreateOut ServiceClickHouseUserCreateResponse

@@ -255,6 +255,9 @@ ServiceClickHouseQuery:
   - service:data:write
 ServiceClickHouseQueryStats:
   - service:data:write
+ServiceClickHouseRoleList:
+  - read_only
+  - service:data:write
 ServiceClickHouseTieredStorageSummary:
   - service:data:write
 ServiceClickHouseUserCreate:
