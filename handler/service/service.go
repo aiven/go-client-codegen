@@ -866,6 +866,12 @@ type AclOut struct {
 	Topic      string         `json:"topic"`        // Topic name pattern
 	Username   string         `json:"username"`
 }
+type AdditionalRegionOut struct {
+	Cloud       string  `json:"cloud"`                  // Target cloud
+	PauseReason *string `json:"pause_reason,omitempty"` // Reason for pausing the backup synchronization
+	Paused      *bool   `json:"paused,omitempty"`       // Indicates additional backup synchronization is paused
+	Region      *string `json:"region,omitempty"`       // Cloud storage region name
+}
 type AlertOut struct {
 	CreateTime  time.Time `json:"create_time"`            // Event creation timestamp (ISO 8601)
 	Event       string    `json:"event"`                  // Name of the alerting event
@@ -907,18 +913,13 @@ type BackupConfigOut struct {
 	RecoveryMode               RecoveryModeType `json:"recovery_mode"`                           // Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot.
 }
 type BackupOut struct {
-	AdditionalRegions []struct {
-		Cloud       string  `json:"cloud"`                  // Target cloud
-		PauseReason *string `json:"pause_reason,omitempty"` // Reason for pausing the backup synchronization
-		Paused      *bool   `json:"paused,omitempty"`       // Indicates additional backup synchronization is paused
-		Region      *string `json:"region,omitempty"`       // Cloud storage region name
-	} `json:"additional_regions,omitempty"` // Additional backup regions, if available
-	BackupName            string    `json:"backup_name"`                        // Internal name of this backup
-	BackupTime            time.Time `json:"backup_time"`                        // Backup timestamp (ISO 8601)
-	DataSize              int       `json:"data_size"`                          // Backup's original size before compression
-	Incremental           *bool     `json:"incremental,omitempty"`              // Indicates if this backup is a full or an incremental one (available only for MySQL)
-	StorageLocation       *string   `json:"storage_location,omitempty"`         // Location where this backup is stored
-	TieredStorageDataSize *int      `json:"tiered_storage_data_size,omitempty"` // The amount of tiered storage data in bytes referenced by this backup.
+	AdditionalRegions     []AdditionalRegionOut `json:"additional_regions,omitempty"`       // Additional backup regions, if available
+	BackupName            string                `json:"backup_name"`                        // Internal name of this backup
+	BackupTime            time.Time             `json:"backup_time"`                        // Backup timestamp (ISO 8601)
+	DataSize              int                   `json:"data_size"`                          // Backup's original size before compression
+	Incremental           *bool                 `json:"incremental,omitempty"`              // Indicates if this backup is a full or an incremental one (available only for MySQL)
+	StorageLocation       *string               `json:"storage_location,omitempty"`         // Location where this backup is stored
+	TieredStorageDataSize *int                  `json:"tiered_storage_data_size,omitempty"` // The amount of tiered storage data in bytes referenced by this backup.
 }
 
 // ClickhouseOut Service type information
@@ -932,6 +933,7 @@ type ClickhouseOut struct {
 type ComponentOut struct {
 	Az                        *string                       `json:"az,omitempty"`                          // Availability zone this endpoint routes clients to. Only present on the additional, AZ-aware endpoints of a diskless Kafka service; the default endpoint of each component has no 'az'. This is a value specific to the 'kafka' service component.
 	Component                 string                        `json:"component"`                             // Service component name
+	DeploymentState           DeploymentStateType           `json:"deployment_state,omitempty"`            // Whether the platform serves this port as it is configured. This is a value specific to the 'application' service component. 'not_deployed': the platform has no port with this number and protocol, so the host and redirect URIs are those of an earlier deployment. 'stale': the platform has the port, but a custom domain was added or removed since. Both last until the platform has applied the change: while the application is being updated, or, after a change made while it is powered off, until it is powered on. A powered-off application keeps the state the platform last reported, so a port unchanged since is 'deployed'.
 	Host                      string                        `json:"host"`                                  // DNS name for connecting to the service component
 	KafkaAuthenticationMethod KafkaAuthenticationMethodType `json:"kafka_authentication_method,omitempty"` // Kafka authentication method. This is a value specific to the 'kafka' service component
 	KafkaSslCa                KafkaSslCaType                `json:"kafka_ssl_ca,omitempty"`                // Specifies if this port uses Project CA or Letsencrypt. If not specified, the default is using Project CA.This is a value specific to the 'kafka' service component.
@@ -940,7 +942,7 @@ type ComponentOut struct {
 	Port                      int                           `json:"port"`                                  // Port number for connecting to the service component
 	PrivatelinkConnectionId   *string                       `json:"privatelink_connection_id,omitempty"`   // Privatelink connection ID
 	Route                     RouteType                     `json:"route"`                                 // Network access route
-	SecurityRedirectUris      []string                      `json:"security_redirect_uris,omitempty"`      // Redirect URIs to register with an OIDC provider to protect this port. This is a value specific to the 'application' service component. One per hostname of the port, the primary hostname's first. Present for HTTP ports once the platform has reported them, whether or not protection is configured.
+	SecurityRedirectUris      []string                      `json:"security_redirect_uris,omitempty"`      // Redirect URIs to register with an OIDC provider to protect this port. This is a value specific to the 'application' service component. One per hostname of the port, the primary hostname's first. Present for HTTP ports once the platform has reported them, whether or not protection is configured. Final only when 'deployment_state' is 'deployed'.
 	ShardPosition             *int                          `json:"shard_position,omitempty"`              // 1-based shard position this component routes to. Set for components with usage shard or node (ClickHouse per-shard and per-node DNS names), null otherwise.
 	Ssl                       *bool                         `json:"ssl,omitempty"`                         // Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted andthis property is only included for service components that may disable encryption.
 	Usage                     UsageType                     `json:"usage"`                                 // DNS usage name
@@ -1052,6 +1054,18 @@ const (
 
 func DatasetNameTypeChoices() []string {
 	return []string{"pagila"}
+}
+
+type DeploymentStateType string
+
+const (
+	DeploymentStateTypeDeployed    DeploymentStateType = "deployed"
+	DeploymentStateTypeNotDeployed DeploymentStateType = "not_deployed"
+	DeploymentStateTypeStale       DeploymentStateType = "stale"
+)
+
+func DeploymentStateTypeChoices() []string {
+	return []string{"deployed", "not_deployed", "stale"}
 }
 
 type DowType string
@@ -1246,7 +1260,7 @@ type IntegrationTypeOut struct {
 	UserConfigSchema   map[string]any `json:"user_config_schema"`   // JSON-Schema for the 'user_config' properties
 }
 type KafkaAclOut struct {
-	Host           string                 `json:"host"`            // the host or * for all hosts
+	Host           string                 `json:"host"`            // the host, a CIDR range such as 10.0.0.0/8, or * for all hosts
 	Id             string                 `json:"id"`              // ID
 	Operation      OperationType          `json:"operation"`       // Kafka ACL operation represents an operation which an ACL grants or denies permission to perform
 	PatternType    PatternType            `json:"pattern_type"`    // Kafka ACL pattern type of resource name
@@ -1703,6 +1717,11 @@ type PositionOut struct {
 	ChainIndex        int    `json:"chain_index"`        // 1-based position of the backup currently being restored within the restore chain
 	ChainTotal        int    `json:"chain_total"`        // Total number of backups in the restore chain
 }
+type PreviousBackupLocationOut struct {
+	AdditionalRegion bool   `json:"additional_region"` // Indicates the location was an additional backup region
+	BackupCount      int    `json:"backup_count"`      // Number of backups left in the location, if known
+	StorageLocation  string `json:"storage_location"`  // Location where the backups are stored
+}
 
 // PrimaryRegionOut Point-in-time-recovery metadata related to the primary backup location of the service.
 type PrimaryRegionOut struct {
@@ -1887,10 +1906,11 @@ type ServiceBackupToAnotherRegionReportIn struct {
 
 // ServiceBackupsGetOut ServiceBackupsGetResponse
 type ServiceBackupsGetOut struct {
-	BackupProgress      *string                 `json:"backup_progress,omitempty"`       // Scheduled time for the next backup
-	Backups             []BackupOut             `json:"backups"`                         // List of backups for the service
-	Pitr                *PitrOut                `json:"pitr,omitempty"`                  // Point-in-time-recovery metadata for the service. If not set, service type does not support PITR.
-	ScheduledBackupTime *ScheduledBackupTimeOut `json:"scheduled_backup_time,omitempty"` // Scheduled time and frequency of service backups
+	BackupProgress          *string                     `json:"backup_progress,omitempty"`           // Scheduled time for the next backup
+	Backups                 []BackupOut                 `json:"backups"`                             // List of backups for the service
+	Pitr                    *PitrOut                    `json:"pitr,omitempty"`                      // Point-in-time-recovery metadata for the service. If not set, service type does not support PITR.
+	PreviousBackupLocations []PreviousBackupLocationOut `json:"previous_backup_locations,omitempty"` // Locations the service backed up to before its backup location or additional backup region changed. Their backups expire according to the backup retention, and a location is no longer listed once it is empty. Only set for OpenSearch.
+	ScheduledBackupTime     *ScheduledBackupTimeOut     `json:"scheduled_backup_time,omitempty"`     // Scheduled time and frequency of service backups
 }
 
 // ServiceCancelQueryIn ServiceCancelQueryRequestBody
@@ -2250,16 +2270,27 @@ type ServiceOut struct {
 	Users                  []UserOut                `json:"users,omitempty"`                    // List of service users
 }
 type ServicePlanOut struct {
-	BackupConfig       BackupConfigOut `json:"backup_config"`                  // Backup configuration for this service plan
-	IsClusterPlan      *bool           `json:"is_cluster_plan,omitempty"`      // True when the plan is a cluster plan with dedicated node groups
-	ManagedClusterPlan *bool           `json:"managed_cluster_plan,omitempty"` // True when the plan's topology is set via user config and its region price is per node
-	MaxMemoryPercent   *int            `json:"max_memory_percent,omitempty"`   // Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
-	NodeCount          *int            `json:"node_count,omitempty"`           // Number of nodes in this service plan
-	PrimaryCount       *int            `json:"primary_count,omitempty"`        // Number of primary nodes in this Valkey cluster service plan
-	Regions            map[string]any  `json:"regions,omitempty"`              // Service plan hourly price per cloud region
-	ServicePlan        string          `json:"service_plan"`                   // Subscription plan
-	ServiceType        string          `json:"service_type"`                   // Service type code
-	ShardCount         *int            `json:"shard_count,omitempty"`          // Number of shards in this service plan
+	BackupConfig       BackupConfigOut      `json:"backup_config"`                  // Backup configuration for this service plan
+	IsClusterPlan      *bool                `json:"is_cluster_plan,omitempty"`      // True when the plan is a cluster plan with dedicated node groups
+	ManagedClusterPlan *bool                `json:"managed_cluster_plan,omitempty"` // True when the plan's topology is set via user config and its region price is per node
+	MaxMemoryPercent   *int                 `json:"max_memory_percent,omitempty"`   // Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
+	NodeCount          *int                 `json:"node_count,omitempty"`           // Number of nodes in this service plan
+	PrimaryCount       *int                 `json:"primary_count,omitempty"`        // Number of primary nodes in this Valkey cluster service plan
+	Regions            map[string]any       `json:"regions,omitempty"`              // Service plan hourly price per cloud region
+	ServicePlan        string               `json:"service_plan"`                   // Subscription plan
+	ServiceType        string               `json:"service_type"`                   // Service type code
+	ShardCount         *int                 `json:"shard_count,omitempty"`          // Number of shards in this service plan
+	State              ServicePlanStateType `json:"state,omitempty"`                // State of the plan. Services on a deprecated plan can be updated and changed to other plans, but new services can't be created on it and services can't be changed to it, unless the project is exempted.
+}
+type ServicePlanStateType string
+
+const (
+	ServicePlanStateTypeActive     ServicePlanStateType = "active"
+	ServicePlanStateTypeDeprecated ServicePlanStateType = "deprecated"
+)
+
+func ServicePlanStateTypeChoices() []string {
+	return []string{"active", "deprecated"}
 }
 
 // ServiceQueryActivityIn ServiceQueryActivityRequestBody

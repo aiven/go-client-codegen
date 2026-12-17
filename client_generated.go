@@ -199,4 +199,4 @@ type Client interface {
 }
 
 // OpenAPISpecHash is the SHA-256 of the patched spec the client is generated from, released as openapi.zip.
-const OpenAPISpecHash = "f1d4a91e0de70f5a6aeb93aa62bf9abdbbdf2df659babef6ac2cb1eba8934a6c"
+const OpenAPISpecHash = "62815bb9c119d8e44bbbeb1856dc40aa88d20ea250e15418756101509b6bc0d8"

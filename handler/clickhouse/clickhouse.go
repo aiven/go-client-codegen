@@ -356,13 +356,8 @@ type ServiceClickHouseQueryStatsOut struct {
 type ServiceClickHouseRoleListOut struct {
 	Name       string         `json:"name"`       // Role name
 	Privileges []PrivilegeOut `json:"privileges"` // Role privileges
-	Roles      []struct {
-		IsDefault       bool   `json:"is_default"`        // Is default
-		Name            string `json:"name"`              // Role name
-		Uuid            string `json:"uuid"`              // Role uuid
-		WithAdminOption bool   `json:"with_admin_option"` // With admin option
-	} `json:"roles"` // Role roles
-	Uuid string `json:"uuid"` // Role uuid
+	Roles      []RoleOut      `json:"roles"`      // Role roles
+	Uuid       string         `json:"uuid"`       // Role uuid
 }
 
 // ServiceClickHouseTieredStorageSummaryOut ServiceClickHouseTieredStorageSummaryResponse

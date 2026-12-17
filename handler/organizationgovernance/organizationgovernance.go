@@ -156,14 +156,14 @@ func AccessTypeChoices() []string {
 }
 
 type AclIn struct {
-	Host           string         `json:"host"`            // Acl host
+	Host           string         `json:"host"`            // Acl host, CIDR range or *
 	Operation      OperationType  `json:"operation"`       // An enumeration.
 	PermissionType PermissionType `json:"permission_type"` // An enumeration.
 	ResourceName   string         `json:"resource_name"`   // Acl resource name
 	ResourceType   ResourceType   `json:"resource_type"`   // An enumeration.
 }
 type AclOut struct {
-	Host           string         `json:"host"`            // Acl host
+	Host           string         `json:"host"`            // Acl host, CIDR range or *
 	Id             string         `json:"id"`              // Acl ID
 	Operation      OperationType  `json:"operation"`       // An enumeration.
 	PatternType    PatternType    `json:"pattern_type"`    // An enumeration.

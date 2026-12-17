@@ -299,7 +299,7 @@ type HourlyOut struct {
 	PeakStoredBytes int     `json:"peak_stored_bytes"`        // Peak bytes stored on object storage at this hour
 }
 type KafkaAclOut struct {
-	Host           string                 `json:"host"`            // the host or * for all hosts
+	Host           string                 `json:"host"`            // the host, a CIDR range such as 10.0.0.0/8, or * for all hosts
 	Id             string                 `json:"id"`              // ID
 	Operation      OperationType          `json:"operation"`       // Kafka ACL operation represents an operation which an ACL grants or denies permission to perform
 	PatternType    PatternType            `json:"pattern_type"`    // Kafka ACL pattern type of resource name
@@ -408,7 +408,7 @@ type ServiceKafkaAclListOut struct {
 
 // ServiceKafkaNativeAclAddIn ServiceKafkaNativeAclAddRequestBody
 type ServiceKafkaNativeAclAddIn struct {
-	Host           *string                             `json:"host,omitempty"`  // the host or * for all hosts
+	Host           *string                             `json:"host,omitempty"`  // the host, a CIDR range such as 10.0.0.0/8, or * for all hosts
 	Operation      OperationType                       `json:"operation"`       // Operation a Kafka-native ACL grants or denies permission to perform.
 	PatternType    PatternType                         `json:"pattern_type"`    // How a Kafka-native ACL matches its resource name.
 	PermissionType ServiceKafkaNativeAclPermissionType `json:"permission_type"` // Whether a Kafka-native ACL allows or denies its operation.
@@ -419,7 +419,7 @@ type ServiceKafkaNativeAclAddIn struct {
 
 // ServiceKafkaNativeAclAddOut Kafka-native ACL entry for Kafka service.
 type ServiceKafkaNativeAclAddOut struct {
-	Host           string                              `json:"host"`            // the host or * for all hosts
+	Host           string                              `json:"host"`            // the host, a CIDR range such as 10.0.0.0/8, or * for all hosts
 	Id             string                              `json:"id"`              // ID
 	Operation      OperationType                       `json:"operation"`       // Operation a Kafka-native ACL grants or denies permission to perform.
 	PatternType    PatternType                         `json:"pattern_type"`    // How a Kafka-native ACL matches its resource name.
@@ -431,7 +431,7 @@ type ServiceKafkaNativeAclAddOut struct {
 
 // ServiceKafkaNativeAclGetOut Kafka-native ACL entry for Kafka service
 type ServiceKafkaNativeAclGetOut struct {
-	Host           string                              `json:"host"`            // the host or * for all hosts
+	Host           string                              `json:"host"`            // the host, a CIDR range such as 10.0.0.0/8, or * for all hosts
 	Id             string                              `json:"id"`              // ID
 	Operation      OperationType                       `json:"operation"`       // Kafka ACL operation represents an operation which an ACL grants or denies permission to perform
 	PatternType    PatternType                         `json:"pattern_type"`    // Kafka ACL pattern type of resource name

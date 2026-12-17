@@ -680,7 +680,7 @@ type ProjectCreateIn struct {
 	BillingEmails                *[]BillingEmailIn   `json:"billing_emails,omitempty"`                   // Deprecated: Billing emails
 	BillingExtraText             *string             `json:"billing_extra_text,omitempty"`               // Deprecated: Extra text to be included in all project invoices
 	BillingGroupId               *string             `json:"billing_group_id,omitempty"`                 // Billing group ID
-	CardId                       *string             `json:"card_id,omitempty"`                          // Deprecated: Credit card ID
+	CardId                       *string             `json:"card_id,omitempty"`                          // Deprecated: Credit card ID. Ignored, credit cards are no longer supported
 	City                         *string             `json:"city,omitempty"`                             // Deprecated: Address city
 	Cloud                        *string             `json:"cloud,omitempty"`                            // Target cloud
 	Company                      *string             `json:"company,omitempty"`                          // Deprecated: Name of company
@@ -860,26 +860,48 @@ type ProjectOut struct {
 
 // ProjectServicePlanPriceGetOut ProjectServicePlanPriceGetResponse
 type ProjectServicePlanPriceGetOut struct {
-	BasePriceUsd            string  `json:"base_price_usd"`                        // Hourly service price in this region
-	CloudName               string  `json:"cloud_name"`                            // Target cloud
-	ExtraDiskPricePerGbUsd  *string `json:"extra_disk_price_per_gb_usd,omitempty"` // Hourly additional disk space price per GiB in this region
-	ObjectStorageGbPriceUsd *string `json:"object_storage_gb_price_usd,omitempty"` // Hourly additional disk space price per GiB in this region
-	ServicePlan             string  `json:"service_plan"`                          // Subscription plan
-	ServiceType             string  `json:"service_type"`                          // Service type code
+	BasePriceUsd            string                           `json:"base_price_usd"`                        // Hourly service price in this region
+	CloudName               string                           `json:"cloud_name"`                            // Target cloud
+	ExtraDiskPricePerGbUsd  *string                          `json:"extra_disk_price_per_gb_usd,omitempty"` // Hourly additional disk space price per GiB in this region
+	ObjectStorageGbPriceUsd *string                          `json:"object_storage_gb_price_usd,omitempty"` // Hourly additional disk space price per GiB in this region
+	ServicePlan             string                           `json:"service_plan"`                          // Subscription plan
+	ServiceType             string                           `json:"service_type"`                          // Service type code
+	State                   ProjectServicePlanPriceStateType `json:"state"`                                 // State of the plan. Services on a deprecated plan can be updated and changed to other plans, but new services can't be created on it and services can't be changed to it, unless the project is exempted.
+}
+type ProjectServicePlanPriceStateType string
+
+const (
+	ProjectServicePlanPriceStateTypeActive     ProjectServicePlanPriceStateType = "active"
+	ProjectServicePlanPriceStateTypeDeprecated ProjectServicePlanPriceStateType = "deprecated"
+)
+
+func ProjectServicePlanPriceStateTypeChoices() []string {
+	return []string{"active", "deprecated"}
 }
 
 // ProjectServicePlanSpecsGetOut ProjectServicePlanSpecsGetResponse
 type ProjectServicePlanSpecsGetOut struct {
-	BackupConfig     BackupConfigOut `json:"backup_config"`                // Backup configuration for this service plan
-	DiskSpaceCapMb   *int            `json:"disk_space_cap_mb,omitempty"`  // Maximum amount of disk space possible for the plan in the given region
-	DiskSpaceMb      int             `json:"disk_space_mb"`                // Combined amount of service disk space of all service nodes in megabytes
-	DiskSpaceStepMb  *int            `json:"disk_space_step_mb,omitempty"` // Disk space change step size
-	MaxMemoryPercent *int            `json:"max_memory_percent,omitempty"` // Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
-	NodeCount        int             `json:"node_count"`                   // Number of nodes in this service plan
-	PrimaryCount     *int            `json:"primary_count,omitempty"`      // Number of primary nodes in this Valkey cluster service plan
-	ServicePlan      string          `json:"service_plan"`                 // Subscription plan
-	ServiceType      string          `json:"service_type"`                 // Service type code
-	ShardCount       *int            `json:"shard_count,omitempty"`        // Number of shards in this service plan
+	BackupConfig     BackupConfigOut                  `json:"backup_config"`                // Backup configuration for this service plan
+	DiskSpaceCapMb   *int                             `json:"disk_space_cap_mb,omitempty"`  // Maximum amount of disk space possible for the plan in the given region
+	DiskSpaceMb      int                              `json:"disk_space_mb"`                // Combined amount of service disk space of all service nodes in megabytes
+	DiskSpaceStepMb  *int                             `json:"disk_space_step_mb,omitempty"` // Disk space change step size
+	MaxMemoryPercent *int                             `json:"max_memory_percent,omitempty"` // Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
+	NodeCount        int                              `json:"node_count"`                   // Number of nodes in this service plan
+	PrimaryCount     *int                             `json:"primary_count,omitempty"`      // Number of primary nodes in this Valkey cluster service plan
+	ServicePlan      string                           `json:"service_plan"`                 // Subscription plan
+	ServiceType      string                           `json:"service_type"`                 // Service type code
+	ShardCount       *int                             `json:"shard_count,omitempty"`        // Number of shards in this service plan
+	State            ProjectServicePlanSpecsStateType `json:"state"`                        // State of the plan. Services on a deprecated plan can be updated and changed to other plans, but new services can't be created on it and services can't be changed to it, unless the project is exempted.
+}
+type ProjectServicePlanSpecsStateType string
+
+const (
+	ProjectServicePlanSpecsStateTypeActive     ProjectServicePlanSpecsStateType = "active"
+	ProjectServicePlanSpecsStateTypeDeprecated ProjectServicePlanSpecsStateType = "deprecated"
+)
+
+func ProjectServicePlanSpecsStateTypeChoices() []string {
+	return []string{"active", "deprecated"}
 }
 
 // ProjectServiceTypesGetOut ProjectServiceTypesGetResponse
@@ -937,7 +959,7 @@ type ProjectUpdateIn struct {
 	BillingEmails               *[]BillingEmailIn   `json:"billing_emails,omitempty"`                  // Deprecated: List of project billing email addresses
 	BillingExtraText            *string             `json:"billing_extra_text,omitempty"`              // Deprecated: Extra text to be included in all project invoices, e.g. purchase order or cost center number
 	BillingGroupId              *string             `json:"billing_group_id,omitempty"`                // Billing group ID
-	CardId                      *string             `json:"card_id,omitempty"`                         // Deprecated: Credit card ID
+	CardId                      *string             `json:"card_id,omitempty"`                         // Deprecated: Credit card ID. Ignored, credit cards are no longer supported
 	City                        *string             `json:"city,omitempty"`                            // Deprecated: Address city
 	Cloud                       *string             `json:"cloud,omitempty"`                           // Target cloud
 	Company                     *string             `json:"company,omitempty"`                         // Deprecated: Name of company
@@ -1009,17 +1031,29 @@ type RedisOut struct {
 	UserConfigSchema       map[string]any `json:"user_config_schema"`                 // JSON-Schema for the 'user_config' properties
 }
 type ServicePlanOut struct {
-	BackupConfig       BackupConfigOut `json:"backup_config"`                  // Backup configuration for this service plan
-	IsClusterPlan      *bool           `json:"is_cluster_plan,omitempty"`      // True when the plan is a cluster plan with dedicated node groups
-	ManagedClusterPlan *bool           `json:"managed_cluster_plan,omitempty"` // True when the plan's topology is set via user config and its region price is per node
-	MaxMemoryPercent   *int            `json:"max_memory_percent,omitempty"`   // Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
-	NodeCount          *int            `json:"node_count,omitempty"`           // Number of nodes in this service plan
-	PrimaryCount       *int            `json:"primary_count,omitempty"`        // Number of primary nodes in this Valkey cluster service plan
-	Regions            map[string]any  `json:"regions,omitempty"`              // Service plan hourly price per cloud region
-	ServicePlan        string          `json:"service_plan"`                   // Subscription plan
-	ServiceType        string          `json:"service_type"`                   // Service type code
-	ShardCount         *int            `json:"shard_count,omitempty"`          // Number of shards in this service plan
+	BackupConfig       BackupConfigOut      `json:"backup_config"`                  // Backup configuration for this service plan
+	IsClusterPlan      *bool                `json:"is_cluster_plan,omitempty"`      // True when the plan is a cluster plan with dedicated node groups
+	ManagedClusterPlan *bool                `json:"managed_cluster_plan,omitempty"` // True when the plan's topology is set via user config and its region price is per node
+	MaxMemoryPercent   *int                 `json:"max_memory_percent,omitempty"`   // Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
+	NodeCount          *int                 `json:"node_count,omitempty"`           // Number of nodes in this service plan
+	PrimaryCount       *int                 `json:"primary_count,omitempty"`        // Number of primary nodes in this Valkey cluster service plan
+	Regions            map[string]any       `json:"regions,omitempty"`              // Service plan hourly price per cloud region
+	ServicePlan        string               `json:"service_plan"`                   // Subscription plan
+	ServiceType        string               `json:"service_type"`                   // Service type code
+	ShardCount         *int                 `json:"shard_count,omitempty"`          // Number of shards in this service plan
+	State              ServicePlanStateType `json:"state,omitempty"`                // State of the plan. Services on a deprecated plan can be updated and changed to other plans, but new services can't be created on it and services can't be changed to it, unless the project is exempted.
 }
+type ServicePlanStateType string
+
+const (
+	ServicePlanStateTypeActive     ServicePlanStateType = "active"
+	ServicePlanStateTypeDeprecated ServicePlanStateType = "deprecated"
+)
+
+func ServicePlanStateTypeChoices() []string {
+	return []string{"active", "deprecated"}
+}
+
 type TechEmailIn struct {
 	Email string `json:"email"` // User email address
 }

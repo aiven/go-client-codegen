@@ -540,19 +540,20 @@ type LineOut struct {
 type LineType string
 
 const (
-	LineTypeCommitmentFee     LineType = "commitment_fee"
-	LineTypeCreditConsumption LineType = "credit_consumption"
-	LineTypeExtraCharge       LineType = "extra_charge"
-	LineTypeMultiplier        LineType = "multiplier"
-	LineTypeOtherEvent        LineType = "other_event"
-	LineTypeProPlatformCharge LineType = "pro_platform_charge"
-	LineTypeRounding          LineType = "rounding"
-	LineTypeServiceCharge     LineType = "service_charge"
-	LineTypeSupportCharge     LineType = "support_charge"
+	LineTypeAiCreditConsumption LineType = "ai_credit_consumption"
+	LineTypeCommitmentFee       LineType = "commitment_fee"
+	LineTypeCreditConsumption   LineType = "credit_consumption"
+	LineTypeExtraCharge         LineType = "extra_charge"
+	LineTypeMultiplier          LineType = "multiplier"
+	LineTypeOtherEvent          LineType = "other_event"
+	LineTypeProPlatformCharge   LineType = "pro_platform_charge"
+	LineTypeRounding            LineType = "rounding"
+	LineTypeServiceCharge       LineType = "service_charge"
+	LineTypeSupportCharge       LineType = "support_charge"
 )
 
 func LineTypeChoices() []string {
-	return []string{"commitment_fee", "credit_consumption", "extra_charge", "multiplier", "other_event", "pro_platform_charge", "rounding", "service_charge", "support_charge"}
+	return []string{"ai_credit_consumption", "commitment_fee", "credit_consumption", "extra_charge", "multiplier", "other_event", "pro_platform_charge", "rounding", "service_charge", "support_charge"}
 }
 
 type PaymentMethodType string
