@@ -93,6 +93,35 @@ components:
         password:
           # When sent as null, the password is generated on the server side.
           nullable: true
+    # null means the privilege is granted on all databases, tables or columns,
+    # an empty string is a named collection
+    ServiceClickHouseRoleListResponse:
+      properties:
+        roles:
+          items:
+            properties:
+              privileges:
+                items: &clickhousePrivilege
+                  properties:
+                    database:
+                      nullable: true
+                    table:
+                      nullable: true
+                    column:
+                      nullable: true
+    ServiceClickHouseUserCreateResponse:
+      properties:
+        user:
+          properties:
+            privileges:
+              items: *clickhousePrivilege
+    ServiceClickHouseUserListResponse:
+      properties:
+        users:
+          items:
+            properties:
+              privileges:
+                items: *clickhousePrivilege
     # The API returns provider-specific and evolving diagnostic fields here.
     # Generate the complete object as map[string]any instead of dropping keys
     # that are absent from the published schema.

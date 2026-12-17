@@ -295,12 +295,12 @@ func OrderByTypeChoices() []string {
 }
 
 type PrivilegeOut struct {
-	AccessType      string `json:"access_type"`       // Access type
-	Column          string `json:"column"`            // Column name
-	Database        string `json:"database"`          // Database name
-	GrantOption     bool   `json:"grant_option"`      // With grant option
-	IsPartialRevoke bool   `json:"is_partial_revoke"` // Is partial revoke
-	Table           string `json:"table"`             // Table name
+	AccessType      string  `json:"access_type"`       // Access type
+	Column          *string `json:"column"`            // Column name
+	Database        *string `json:"database"`          // Database name
+	GrantOption     bool    `json:"grant_option"`      // With grant option
+	IsPartialRevoke bool    `json:"is_partial_revoke"` // Is partial revoke
+	Table           *string `json:"table"`             // Table name
 }
 type QueryOut struct {
 	ClientName *string  `json:"client_name,omitempty"` // Client name, if set
