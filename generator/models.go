@@ -197,6 +197,7 @@ type Schema struct {
 	in, out                     bool      // Request or Response DTO
 	hasCollision                bool      // Means this struct has a collision with another one with different type of fields
 	duplicates                  []*Schema // Refs to structs with exactly the same fields
+	duplicateOf                 *Schema   // The struct in scope this one duplicates
 }
 
 // userConfigSuffix marks typed user config schemas, which use oneOf/anyOf
@@ -386,6 +387,9 @@ func (s *Schema) init(doc *Doc, scope map[string]*Schema, name string) {
 
 			if v.hash() == s.hash() {
 				v.duplicates = append(v.duplicates, s)
+				if v != s {
+					s.duplicateOf = v
+				}
 				return
 			}
 
@@ -508,8 +512,13 @@ func (s *Schema) path() string {
 }
 
 // isAnonymous returns true when a struct should be rendered anonymous to reduce scope noise
+// A struct and its duplicates share one name, so they're anonymous only all together
 func (s *Schema) isAnonymous() bool {
-	return s.hasCollision && s.isObject() && s.level() > 3
+	if s.duplicateOf != nil {
+		return s.duplicateOf.isAnonymous()
+	}
+	deep := func(d *Schema) bool { return d.hasCollision && d.isObject() && d.level() > 3 }
+	return deep(s) && !slices.ContainsFunc(s.duplicates, func(d *Schema) bool { return !deep(d) })
 }
 
 func getScalarType(s *Schema) *jen.Statement {
