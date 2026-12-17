@@ -14774,6 +14774,80 @@ func (_c *MockClient_ServiceClickHouseQueryStats_Call) RunAndReturn(run func(ctx
 	return _c
 }
 
+// ServiceClickHouseRoleList provides a mock function for the type MockClient
+func (_mock *MockClient) ServiceClickHouseRoleList(ctx context.Context, project1 string, serviceName string) ([]clickhouse.ServiceClickHouseRoleListOut, error) {
+	ret := _mock.Called(ctx, project1, serviceName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ServiceClickHouseRoleList")
+	}
+
+	var r0 []clickhouse.ServiceClickHouseRoleListOut
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string) ([]clickhouse.ServiceClickHouseRoleListOut, error)); ok {
+		return returnFunc(ctx, project1, serviceName)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string) []clickhouse.ServiceClickHouseRoleListOut); ok {
+		r0 = returnFunc(ctx, project1, serviceName)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]clickhouse.ServiceClickHouseRoleListOut)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, string) error); ok {
+		r1 = returnFunc(ctx, project1, serviceName)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_ServiceClickHouseRoleList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ServiceClickHouseRoleList'
+type MockClient_ServiceClickHouseRoleList_Call struct {
+	*mock.Call
+}
+
+// ServiceClickHouseRoleList is a helper method to define mock.On call
+//   - ctx context.Context
+//   - project1 string
+//   - serviceName string
+func (_e *MockClient_Expecter) ServiceClickHouseRoleList(ctx interface{}, project1 interface{}, serviceName interface{}) *MockClient_ServiceClickHouseRoleList_Call {
+	return &MockClient_ServiceClickHouseRoleList_Call{Call: _e.mock.On("ServiceClickHouseRoleList", ctx, project1, serviceName)}
+}
+
+func (_c *MockClient_ServiceClickHouseRoleList_Call) Run(run func(ctx context.Context, project1 string, serviceName string)) *MockClient_ServiceClickHouseRoleList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_ServiceClickHouseRoleList_Call) Return(serviceClickHouseRoleListOuts []clickhouse.ServiceClickHouseRoleListOut, err error) *MockClient_ServiceClickHouseRoleList_Call {
+	_c.Call.Return(serviceClickHouseRoleListOuts, err)
+	return _c
+}
+
+func (_c *MockClient_ServiceClickHouseRoleList_Call) RunAndReturn(run func(ctx context.Context, project1 string, serviceName string) ([]clickhouse.ServiceClickHouseRoleListOut, error)) *MockClient_ServiceClickHouseRoleList_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ServiceClickHouseTieredStorageSummary provides a mock function for the type MockClient
 func (_mock *MockClient) ServiceClickHouseTieredStorageSummary(ctx context.Context, project1 string, serviceName string) (*clickhouse.ServiceClickHouseTieredStorageSummaryOut, error) {
 	ret := _mock.Called(ctx, project1, serviceName)

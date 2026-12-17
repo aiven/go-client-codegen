@@ -86,6 +86,7 @@ ClickHouse:
   - ServiceClickHousePasswordReset
   - ServiceClickHouseQuery
   - ServiceClickHouseQueryStats
+  - ServiceClickHouseRoleList
   - ServiceClickHouseTieredStorageSummary
   - ServiceClickHouseUserCreate
   - ServiceClickHouseUserDelete
