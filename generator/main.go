@@ -487,6 +487,12 @@ func writeStruct(f *jen.File, s *Schema) error {
 		enums := make([]jen.Code, 0)
 		values := make([]jen.Code, 0)
 		for _, e := range s.Enum {
+			// null makes the enum nullable, it isn't a value
+			// The spec lists it as "null" in some integer enums
+			if e == nil || (s.Type != SchemaTypeString && e == "null") {
+				continue
+			}
+
 			literal := fmt.Sprint(e)
 			if !reMakesSense.MatchString(literal) {
 				continue
