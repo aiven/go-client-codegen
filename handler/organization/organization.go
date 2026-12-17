@@ -562,7 +562,7 @@ func TierTypeChoices() []string {
 type UserOrganizationCreateIn struct {
 	OrganizationName      string   `json:"organization_name"`                  // Organization's name
 	PrimaryBillingGroupId *string  `json:"primary_billing_group_id,omitempty"` // Billing group ID
-	Tier                  TierType `json:"tier"`                               // An enumeration.
+	Tier                  TierType `json:"tier,omitempty"`                     // An enumeration.
 }
 
 // UserOrganizationCreateOut UserOrganizationCreateResponse

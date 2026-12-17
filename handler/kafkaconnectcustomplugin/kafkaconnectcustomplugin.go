@@ -351,42 +351,42 @@ type KafkaConnectCustomPluginFileCreateIn struct {
 
 // KafkaConnectCustomPluginFileCreateOut KafkaConnectCustomPluginFileCreateResponse
 type KafkaConnectCustomPluginFileCreateOut struct {
-	CreatedAt          time.Time      `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
-	CreatedBy          string         `json:"created_by"`                     // Email address of the user who created this entity.
-	FileDescription    *string        `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
-	FileSha256         *string        `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
-	FileSize           *int           `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
-	FileStatus         FileStatusType `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
-	PluginFileId       string         `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
-	PluginId           string         `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
-	PluginName         string         `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
-	PluginVersion      string         `json:"plugin_version"`                 // User-provided version string for this plugin upload.
-	UpdatedAt          time.Time      `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
-	UpdatedBy          *string        `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
-	UploadInfo         UploadInfoOut  `json:"upload_info"`                    // Information required to upload the JAR to S3.
-	VerifyErrorCode    *int           `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.
-	VerifyErrorMessage *string        `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
+	CreatedAt          time.Time           `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
+	CreatedBy          string              `json:"created_by"`                     // Email address of the user who created this entity.
+	FileDescription    *string             `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
+	FileSha256         *string             `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
+	FileSize           *int                `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
+	FileStatus         FileStatusType      `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
+	PluginFileId       string              `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
+	PluginId           string              `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
+	PluginName         string              `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
+	PluginVersion      string              `json:"plugin_version"`                 // User-provided version string for this plugin upload.
+	UpdatedAt          time.Time           `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
+	UpdatedBy          *string             `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
+	UploadInfo         UploadInfoOut       `json:"upload_info"`                    // Information required to upload the JAR to S3.
+	VerifyErrorCode    VerifyErrorCodeType `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.1: INTERNAL_ERROR, 2: FILE_UPLOAD_TIMED_OUT, 3: FILE_TOO_LARGE, 4: INVALID_FILE, 5: NO_PLUGIN_CLASSES
+	VerifyErrorMessage *string             `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
 }
 
 // KafkaConnectCustomPluginFileGetOut KafkaConnectCustomPluginFileGetResponse
 type KafkaConnectCustomPluginFileGetOut struct {
-	ContentType        ContentType       `json:"content_type"`                   // MIME type of the plugin file: 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle.
-	CreatedAt          time.Time         `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
-	CreatedBy          string            `json:"created_by"`                     // Email address of the user who created this entity.
-	FileDescription    *string           `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
-	FileSha256         *string           `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
-	FileSize           *int              `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
-	FileStatus         FileStatusType    `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
-	PluginClasses      []PluginClasseOut `json:"plugin_classes"`                 // Plugin classes discovered within this JAR after successful verification. Empty until file_status is READY.
-	PluginFileId       string            `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
-	PluginId           string            `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
-	PluginName         string            `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
-	PluginVersion      string            `json:"plugin_version"`                 // User-provided version string for this plugin upload.
-	ServiceType        ServiceType       `json:"service_type"`                   // The Aiven service type this plugin is intended for.
-	UpdatedAt          time.Time         `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
-	UpdatedBy          *string           `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
-	VerifyErrorCode    *int              `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.
-	VerifyErrorMessage *string           `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
+	ContentType        ContentType         `json:"content_type"`                   // MIME type of the plugin file: 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle.
+	CreatedAt          time.Time           `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
+	CreatedBy          string              `json:"created_by"`                     // Email address of the user who created this entity.
+	FileDescription    *string             `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
+	FileSha256         *string             `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
+	FileSize           *int                `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
+	FileStatus         FileStatusType      `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
+	PluginClasses      []PluginClasseOut   `json:"plugin_classes"`                 // Plugin classes discovered within this JAR after successful verification. Empty until file_status is READY.
+	PluginFileId       string              `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
+	PluginId           string              `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
+	PluginName         string              `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
+	PluginVersion      string              `json:"plugin_version"`                 // User-provided version string for this plugin upload.
+	ServiceType        ServiceType         `json:"service_type"`                   // The Aiven service type this plugin is intended for.
+	UpdatedAt          time.Time           `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
+	UpdatedBy          *string             `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
+	VerifyErrorCode    VerifyErrorCodeType `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.1: INTERNAL_ERROR, 2: FILE_UPLOAD_TIMED_OUT, 3: FILE_TOO_LARGE, 4: INVALID_FILE, 5: NO_PLUGIN_CLASSES
+	VerifyErrorMessage *string             `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
 }
 
 // KafkaConnectCustomPluginFileUpdateIn KafkaConnectCustomPluginFileUpdateRequestBody
@@ -396,20 +396,20 @@ type KafkaConnectCustomPluginFileUpdateIn struct {
 
 // KafkaConnectCustomPluginFileUpdateOut KafkaConnectCustomPluginFileUpdateResponse
 type KafkaConnectCustomPluginFileUpdateOut struct {
-	CreatedAt          time.Time      `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
-	CreatedBy          string         `json:"created_by"`                     // Email address of the user who created this entity.
-	FileDescription    *string        `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
-	FileSha256         *string        `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
-	FileSize           *int           `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
-	FileStatus         FileStatusType `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
-	PluginFileId       string         `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
-	PluginId           string         `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
-	PluginName         string         `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
-	PluginVersion      string         `json:"plugin_version"`                 // User-provided version string for this plugin upload.
-	UpdatedAt          time.Time      `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
-	UpdatedBy          *string        `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
-	VerifyErrorCode    *int           `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.
-	VerifyErrorMessage *string        `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
+	CreatedAt          time.Time           `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
+	CreatedBy          string              `json:"created_by"`                     // Email address of the user who created this entity.
+	FileDescription    *string             `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
+	FileSha256         *string             `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
+	FileSize           *int                `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
+	FileStatus         FileStatusType      `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
+	PluginFileId       string              `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
+	PluginId           string              `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
+	PluginName         string              `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
+	PluginVersion      string              `json:"plugin_version"`                 // User-provided version string for this plugin upload.
+	UpdatedAt          time.Time           `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
+	UpdatedBy          *string             `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
+	VerifyErrorCode    VerifyErrorCodeType `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.1: INTERNAL_ERROR, 2: FILE_UPLOAD_TIMED_OUT, 3: FILE_TOO_LARGE, 4: INVALID_FILE, 5: NO_PLUGIN_CLASSES
+	VerifyErrorMessage *string             `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
 }
 
 // KafkaConnectCustomPluginGetOut KafkaConnectCustomPluginGetResponse
@@ -468,20 +468,20 @@ type PluginClasseOut struct {
 	UpdatedBy       *string         `json:"updated_by,omitempty"`  // Email address of the user who last updated this entity.
 }
 type PluginFileOut struct {
-	CreatedAt          time.Time      `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
-	CreatedBy          string         `json:"created_by"`                     // Email address of the user who created this entity.
-	FileDescription    *string        `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
-	FileSha256         *string        `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
-	FileSize           *int           `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
-	FileStatus         FileStatusType `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
-	PluginFileId       string         `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
-	PluginId           string         `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
-	PluginName         string         `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
-	PluginVersion      string         `json:"plugin_version"`                 // User-provided version string for this plugin upload.
-	UpdatedAt          time.Time      `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
-	UpdatedBy          *string        `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
-	VerifyErrorCode    *int           `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.
-	VerifyErrorMessage *string        `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
+	CreatedAt          time.Time           `json:"created_at"`                     // Creation timestamp in ISO 8601 format, always in UTC.
+	CreatedBy          string              `json:"created_by"`                     // Email address of the user who created this entity.
+	FileDescription    *string             `json:"file_description,omitempty"`     // Optional human-readable change notes specific to this plugin version.
+	FileSha256         *string             `json:"file_sha256,omitempty"`          // SHA-256 hash of the uploaded file, populated after successful verification.
+	FileSize           *int                `json:"file_size,omitempty"`            // Size of the uploaded file in bytes, populated after successful verification.
+	FileStatus         FileStatusType      `json:"file_status"`                    // Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed.
+	PluginFileId       string              `json:"plugin_file_id"`                 // Unique identifier for this custom plugin file upload.
+	PluginId           string              `json:"plugin_id"`                      // Unique identifier for the plugin identity record (shared across all versions).
+	PluginName         string              `json:"plugin_name"`                    // User-provided name identifying this custom plugin.
+	PluginVersion      string              `json:"plugin_version"`                 // User-provided version string for this plugin upload.
+	UpdatedAt          time.Time           `json:"updated_at"`                     // Last update timestamp in ISO 8601 format, always in UTC.
+	UpdatedBy          *string             `json:"updated_by,omitempty"`           // Email address of the user who last updated this entity.
+	VerifyErrorCode    VerifyErrorCodeType `json:"verify_error_code,omitempty"`    // Machine-readable error code when file_status is FAILED.1: INTERNAL_ERROR, 2: FILE_UPLOAD_TIMED_OUT, 3: FILE_TOO_LARGE, 4: INVALID_FILE, 5: NO_PLUGIN_CLASSES
+	VerifyErrorMessage *string             `json:"verify_error_message,omitempty"` // Human-readable error message when file_status is FAILED.
 }
 type PluginOut struct {
 	CreatedAt         time.Time   `json:"created_at"`                   // Creation timestamp in ISO 8601 format, always in UTC.
@@ -509,6 +509,19 @@ type UploadInfoOut struct {
 	MaxFileSizeBytes    int         `json:"max_file_size_bytes"`   // Maximum allowed file size in bytes. Files exceeding this limit will be rejected.
 	UploadExpirySeconds int         `json:"upload_expiry_seconds"` // Number of seconds the presigned URL remains valid.
 	Url                 *string     `json:"url,omitempty"`         // Presigned S3 URL to upload the JAR directly. Becomes null once file_status transitions to READY or FAILED.
+}
+type VerifyErrorCodeType int
+
+const (
+	VerifyErrorCodeType1 VerifyErrorCodeType = 1
+	VerifyErrorCodeType2 VerifyErrorCodeType = 2
+	VerifyErrorCodeType3 VerifyErrorCodeType = 3
+	VerifyErrorCodeType4 VerifyErrorCodeType = 4
+	VerifyErrorCodeType5 VerifyErrorCodeType = 5
+)
+
+func VerifyErrorCodeTypeChoices() []int {
+	return []int{1, 2, 3, 4, 5}
 }
 
 // kafkaConnectCustomPluginClassListByNameOut KafkaConnectCustomPluginClassListByNameResponse
