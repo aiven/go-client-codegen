@@ -630,6 +630,7 @@ const (
 	MemberTypeRoleServicesMaintenance        MemberType = "role:services:maintenance"
 	MemberTypeRoleServicesRecover            MemberType = "role:services:recover"
 	MemberTypeServiceConfigurationWrite      MemberType = "service:configuration:write"
+	MemberTypeServiceDataRead                MemberType = "service:data:read"
 	MemberTypeServiceDataWrite               MemberType = "service:data:write"
 	MemberTypeServiceLogsRead                MemberType = "service:logs:read"
 	MemberTypeServiceMetricsRead             MemberType = "service:metrics:read"
@@ -638,7 +639,7 @@ const (
 )
 
 func MemberTypeChoices() []string {
-	return []string{"admin", "application:access:connect", "developer", "operator", "organization:app_users:write", "organization:billing:read", "organization:billing:write", "organization:domains:write", "organization:event_logs:read", "organization:groups:read", "organization:groups:write", "organization:networking:read", "organization:networking:write", "organization:projects:write", "organization:sustainability:read", "organization:users:read", "organization:users:write", "project:ai_gateway_keys:read", "project:ai_gateway_keys:write", "project:audit_logs:read", "project:event_logs:read", "project:integrations:read", "project:integrations:write", "project:networking:read", "project:networking:write", "project:permissions:read", "project:services:read", "project:services:write", "read_only", "role:organization:admin", "role:project:admin", "role:project:manager", "role:project:read", "role:services:maintenance", "role:services:recover", "service:configuration:write", "service:data:write", "service:logs:read", "service:metrics:read", "service:secrets:read", "service:users:write"}
+	return []string{"admin", "application:access:connect", "developer", "operator", "organization:app_users:write", "organization:billing:read", "organization:billing:write", "organization:domains:write", "organization:event_logs:read", "organization:groups:read", "organization:groups:write", "organization:networking:read", "organization:networking:write", "organization:projects:write", "organization:sustainability:read", "organization:users:read", "organization:users:write", "project:ai_gateway_keys:read", "project:ai_gateway_keys:write", "project:audit_logs:read", "project:event_logs:read", "project:integrations:read", "project:integrations:write", "project:networking:read", "project:networking:write", "project:permissions:read", "project:services:read", "project:services:write", "read_only", "role:organization:admin", "role:project:admin", "role:project:manager", "role:project:read", "role:services:maintenance", "role:services:recover", "service:configuration:write", "service:data:read", "service:data:write", "service:logs:read", "service:metrics:read", "service:secrets:read", "service:users:write"}
 }
 
 // MysqlOut Service type information
@@ -814,6 +815,7 @@ const (
 	ProjectMembershipTypeRoleServicesMaintenance        ProjectMembershipType = "role:services:maintenance"
 	ProjectMembershipTypeRoleServicesRecover            ProjectMembershipType = "role:services:recover"
 	ProjectMembershipTypeServiceConfigurationWrite      ProjectMembershipType = "service:configuration:write"
+	ProjectMembershipTypeServiceDataRead                ProjectMembershipType = "service:data:read"
 	ProjectMembershipTypeServiceDataWrite               ProjectMembershipType = "service:data:write"
 	ProjectMembershipTypeServiceLogsRead                ProjectMembershipType = "service:logs:read"
 	ProjectMembershipTypeServiceMetricsRead             ProjectMembershipType = "service:metrics:read"
@@ -822,7 +824,7 @@ const (
 )
 
 func ProjectMembershipTypeChoices() []string {
-	return []string{"admin", "application:access:connect", "developer", "operator", "organization:app_users:write", "organization:billing:read", "organization:billing:write", "organization:domains:write", "organization:event_logs:read", "organization:groups:read", "organization:groups:write", "organization:networking:read", "organization:networking:write", "organization:projects:write", "organization:sustainability:read", "organization:users:read", "organization:users:write", "project:ai_gateway_keys:read", "project:ai_gateway_keys:write", "project:audit_logs:read", "project:event_logs:read", "project:integrations:read", "project:integrations:write", "project:networking:read", "project:networking:write", "project:permissions:read", "project:services:read", "project:services:write", "read_only", "role:organization:admin", "role:project:admin", "role:project:manager", "role:project:read", "role:services:maintenance", "role:services:recover", "service:configuration:write", "service:data:write", "service:logs:read", "service:metrics:read", "service:secrets:read", "service:users:write"}
+	return []string{"admin", "application:access:connect", "developer", "operator", "organization:app_users:write", "organization:billing:read", "organization:billing:write", "organization:domains:write", "organization:event_logs:read", "organization:groups:read", "organization:groups:write", "organization:networking:read", "organization:networking:write", "organization:projects:write", "organization:sustainability:read", "organization:users:read", "organization:users:write", "project:ai_gateway_keys:read", "project:ai_gateway_keys:write", "project:audit_logs:read", "project:event_logs:read", "project:integrations:read", "project:integrations:write", "project:networking:read", "project:networking:write", "project:permissions:read", "project:services:read", "project:services:write", "read_only", "role:organization:admin", "role:project:admin", "role:project:manager", "role:project:read", "role:services:maintenance", "role:services:recover", "service:configuration:write", "service:data:read", "service:data:write", "service:logs:read", "service:metrics:read", "service:secrets:read", "service:users:write"}
 }
 
 type ProjectOut struct {
