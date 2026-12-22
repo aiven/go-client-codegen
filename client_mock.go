@@ -8574,6 +8574,80 @@ func (_c *MockClient_OrganizationDomainsRemove_Call) RunAndReturn(run func(ctx c
 	return _c
 }
 
+// OrganizationEventLogsGet provides a mock function for the type MockClient
+func (_mock *MockClient) OrganizationEventLogsGet(ctx context.Context, organizationId string, in *organization.OrganizationEventLogsGetIn) (*organization.OrganizationEventLogsGetOut, error) {
+	ret := _mock.Called(ctx, organizationId, in)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationEventLogsGet")
+	}
+
+	var r0 *organization.OrganizationEventLogsGetOut
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *organization.OrganizationEventLogsGetIn) (*organization.OrganizationEventLogsGetOut, error)); ok {
+		return returnFunc(ctx, organizationId, in)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *organization.OrganizationEventLogsGetIn) *organization.OrganizationEventLogsGetOut); ok {
+		r0 = returnFunc(ctx, organizationId, in)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*organization.OrganizationEventLogsGetOut)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *organization.OrganizationEventLogsGetIn) error); ok {
+		r1 = returnFunc(ctx, organizationId, in)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_OrganizationEventLogsGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationEventLogsGet'
+type MockClient_OrganizationEventLogsGet_Call struct {
+	*mock.Call
+}
+
+// OrganizationEventLogsGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationId string
+//   - in *organization.OrganizationEventLogsGetIn
+func (_e *MockClient_Expecter) OrganizationEventLogsGet(ctx interface{}, organizationId interface{}, in interface{}) *MockClient_OrganizationEventLogsGet_Call {
+	return &MockClient_OrganizationEventLogsGet_Call{Call: _e.mock.On("OrganizationEventLogsGet", ctx, organizationId, in)}
+}
+
+func (_c *MockClient_OrganizationEventLogsGet_Call) Run(run func(ctx context.Context, organizationId string, in *organization.OrganizationEventLogsGetIn)) *MockClient_OrganizationEventLogsGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *organization.OrganizationEventLogsGetIn
+		if args[2] != nil {
+			arg2 = args[2].(*organization.OrganizationEventLogsGetIn)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_OrganizationEventLogsGet_Call) Return(organizationEventLogsGetOut *organization.OrganizationEventLogsGetOut, err error) *MockClient_OrganizationEventLogsGet_Call {
+	_c.Call.Return(organizationEventLogsGetOut, err)
+	return _c
+}
+
+func (_c *MockClient_OrganizationEventLogsGet_Call) RunAndReturn(run func(ctx context.Context, organizationId string, in *organization.OrganizationEventLogsGetIn) (*organization.OrganizationEventLogsGetOut, error)) *MockClient_OrganizationEventLogsGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // OrganizationGet provides a mock function for the type MockClient
 func (_mock *MockClient) OrganizationGet(ctx context.Context, organizationId string) (*organization.OrganizationGetOut, error) {
 	ret := _mock.Called(ctx, organizationId)

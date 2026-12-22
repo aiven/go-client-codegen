@@ -71,6 +71,11 @@ type Handler interface {
 	// https://api.aiven.io/doc/#tag/Organizations/operation/OrganizationDelete
 	OrganizationDelete(ctx context.Context, organizationId string, query ...[2]string) error
 
+	// OrganizationEventLogsGet get platform event log entries
+	// POST /v1/organization/{organization_id}/event-logs
+	// https://api.aiven.io/doc/#tag/Organizations/operation/OrganizationEventLogsGet
+	OrganizationEventLogsGet(ctx context.Context, organizationId string, in *OrganizationEventLogsGetIn) (*OrganizationEventLogsGetOut, error)
+
 	// OrganizationGet get information about an organization
 	// GET /v1/organization/{organization_id}
 	// https://api.aiven.io/doc/#tag/Organizations/operation/OrganizationGet
@@ -237,6 +242,19 @@ func (h *OrganizationHandler) OrganizationDelete(ctx context.Context, organizati
 	_, err := h.doer.Do(ctx, "OrganizationDelete", "DELETE", path, nil, query...)
 	return err
 }
+func (h *OrganizationHandler) OrganizationEventLogsGet(ctx context.Context, organizationId string, in *OrganizationEventLogsGetIn) (*OrganizationEventLogsGetOut, error) {
+	path := fmt.Sprintf("/v1/organization/%s/event-logs", url.PathEscape(organizationId))
+	b, err := h.doer.Do(ctx, "OrganizationEventLogsGet", "POST", path, in)
+	if err != nil {
+		return nil, err
+	}
+	out := new(OrganizationEventLogsGetOut)
+	err = json.Unmarshal(b, out)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
 func (h *OrganizationHandler) OrganizationGet(ctx context.Context, organizationId string) (*OrganizationGetOut, error) {
 	path := fmt.Sprintf("/v1/organization/%s", url.PathEscape(organizationId))
 	b, err := h.doer.Do(ctx, "OrganizationGet", "GET", path, nil)
@@ -325,6 +343,17 @@ type AddresseOut struct {
 	UpdateTime     time.Time `json:"update_time"`        // Update Time
 	ZipCode        *string   `json:"zip_code,omitempty"` // Zip Code
 }
+
+// AssetFiltersIn Restrict results by asset ID, actor, or a free-text term. Named fields must all match; the '*' key matches a free-text term against several fields at once.
+type AssetFiltersIn struct {
+	*string        `json:",omitempty"` // Case-insensitive. Opaque ids must match in full, other values match on any substring. Metadata matches values only, never keys. Must be between 3 and 256 characters. Combination with the other filters narrows the result set.
+	Actor          *string             `json:"actor,omitempty"`
+	ActorUserId    *string             `json:"actor_user_id,omitempty"`    // Actor User ID
+	BillingGroupId *string             `json:"billing_group_id,omitempty"` // Billing Group ID
+	ProjectId      *string             `json:"project_id,omitempty"`       // Project ID
+	ServiceId      *string             `json:"service_id,omitempty"`       // Service ID
+	UnitId         *string             `json:"unit_id,omitempty"`          // Unit ID
+}
 type DomainOut struct {
 	ChallengeToken                string           `json:"challenge_token"`                  // Random string to be used for validation
 	CreateTime                    time.Time        `json:"create_time"`                      // Time of creating the domain
@@ -347,6 +376,20 @@ func DomainStateTypeChoices() []string {
 	return []string{"deleted", "unverified", "verified"}
 }
 
+type EventOut struct {
+	Actor          *string        `json:"actor,omitempty"`            // Human-readable actor that triggered the event
+	ActorUserId    *string        `json:"actor_user_id,omitempty"`    // User ID of the actor that triggered the event
+	BillingGroupId *string        `json:"billing_group_id,omitempty"` // Billing group ID the event belongs to
+	CreateTime     time.Time      `json:"create_time"`                // ISO 8601 UTC timestamp of the event
+	EventType      string         `json:"event_type"`                 // Type of the event
+	LogEntryId     string         `json:"log_entry_id"`               // Unique event log entry ID
+	Metadata       map[string]any `json:"metadata,omitempty"`         // Additional metadata about the event as a key-value mapping
+	OrganizationId *string        `json:"organization_id,omitempty"`  // Organization ID the event belongs to
+	ProjectId      *string        `json:"project_id,omitempty"`       // Project ID the event belongs to
+	ServiceId      *string        `json:"service_id,omitempty"`       // Service ID the event belongs to
+	Summary        string         `json:"summary"`                    // Human-readable summary of the event
+	UnitId         *string        `json:"unit_id,omitempty"`          // Unit (account) ID the event belongs to
+}
 type OperationType string
 
 const (
@@ -357,6 +400,17 @@ const (
 
 func OperationTypeChoices() []string {
 	return []string{"grant", "revoke", "set"}
+}
+
+type OrderByType string
+
+const (
+	OrderByTypeCreateTimeAsc  OrderByType = "create_time:asc"
+	OrderByTypeCreateTimeDesc OrderByType = "create_time:desc"
+)
+
+func OrderByTypeChoices() []string {
+	return []string{"create_time:asc", "create_time:desc"}
 }
 
 // OrganizationAddressCreateIn OrganizationAddressCreateRequestBody
@@ -463,6 +517,24 @@ type OrganizationAuthenticationConfigUpdateOut struct {
 	SamlAllowExternal                      *bool `json:"saml_allow_external,omitempty"`                         // Organization users are able to use SAML authentication of other organizations.
 	SamlEnabled                            *bool `json:"saml_enabled,omitempty"`                                // Organization users are able to use SAML authentication.
 	TwoFactorRequired                      *bool `json:"two_factor_required,omitempty"`                         // 2FA is required to access resources in this organization.
+}
+
+// OrganizationEventLogsGetIn OrganizationEventLogsGetRequestBody
+type OrganizationEventLogsGetIn struct {
+	AssetFilters *AssetFiltersIn `json:"asset_filters,omitempty"` // Restrict results by asset ID, actor, or a free-text term. Named fields must all match; the '*' key matches a free-text term against several fields at once.
+	Cursor       *string         `json:"cursor,omitempty"`        // Pagination cursor from a previous response. The cursor already encodes the time range, filters and sort order, so it is mutually exclusive with 'from_time', 'to_time', 'event_types', 'asset_filters' and 'order_by' ('limit' may still be supplied).
+	EventTypes   *[]string       `json:"event_types,omitempty"`   // Restrict results to these event types. 'null' applies no filtering; an empty list returns no events.
+	FromTime     *time.Time      `json:"from_time,omitempty"`     // Start of the time window (ISO 8601 UTC). Defaults to 30 days before now.
+	Limit        *int            `json:"limit,omitempty"`         // Number of entries per page.
+	OrderBy      OrderByType     `json:"order_by,omitempty"`      // Sort order in 'column:direction' form. Only 'create_time:asc' and 'create_time:desc' are supported. Defaults to 'create_time:desc'. Mutually exclusive with 'cursor'.
+	ToTime       *time.Time      `json:"to_time,omitempty"`       // End of the time window (ISO 8601 UTC). If omitted, no upper time bound is applied.
+}
+
+// OrganizationEventLogsGetOut OrganizationEventLogsGetResponse
+type OrganizationEventLogsGetOut struct {
+	Events   []EventOut `json:"events"`             // List of event log entries
+	Next     *string    `json:"next,omitempty"`     // Opaque cursor to retrieve the next page. Null when no more entries exist in the forward direction.
+	Previous *string    `json:"previous,omitempty"` // Opaque cursor to retrieve the previous page. Null when no more entries exist in the backward direction.
 }
 
 // OrganizationGetOut OrganizationGetResponse
