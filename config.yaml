@@ -238,6 +238,7 @@ Organization:
   - OrganizationAuthenticationConfigGet
   - OrganizationAuthenticationConfigUpdate
   - OrganizationDelete
+  - OrganizationEventLogsGet
   - OrganizationGet
   - OrganizationUpdate
   - PermissionsGet
