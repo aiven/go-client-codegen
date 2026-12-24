@@ -596,6 +596,7 @@ const (
 	ServiceTypeNomadclient      ServiceType = "nomadclient"
 	ServiceTypeOpensearch       ServiceType = "opensearch"
 	ServiceTypePG               ServiceType = "pg"
+	ServiceTypeReef             ServiceType = "reef"
 	ServiceTypeSandbox          ServiceType = "sandbox"
 	ServiceTypeSandboxApi       ServiceType = "sandbox_api"
 	ServiceTypeSparkpool        ServiceType = "sparkpool"
@@ -614,7 +615,7 @@ const (
 )
 
 func ServiceTypeChoices() []string {
-	return []string{"alert_triage", "alertmanager", "application", "clickhouse", "context_catalog", "copepod", "datahub", "elasticsearch", "flink", "grafana", "kafka", "kafka_connect", "kafka_mirrormaker", "mysql", "nomadclient", "opensearch", "pg", "sandbox", "sandbox_api", "sparkpool", "stresstester", "sw", "thanos", "thanoscompactor", "thanosparquet", "thanosquery", "thanosreceiver", "thanosruler", "thanosstore", "valkey", "vector", "vmalert"}
+	return []string{"alert_triage", "alertmanager", "application", "clickhouse", "context_catalog", "copepod", "datahub", "elasticsearch", "flink", "grafana", "kafka", "kafka_connect", "kafka_mirrormaker", "mysql", "nomadclient", "opensearch", "pg", "reef", "sandbox", "sandbox_api", "sparkpool", "stresstester", "sw", "thanos", "thanoscompactor", "thanosparquet", "thanosquery", "thanosreceiver", "thanosruler", "thanosstore", "valkey", "vector", "vmalert"}
 }
 
 // billingGroupCreateOut BillingGroupCreateResponse
