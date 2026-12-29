@@ -118,7 +118,7 @@ type AccountAuthenticationMethodCreateIn struct {
 	AuthTokenExtendWhenUsed          *bool                      `json:"auth_token_extend_when_used,omitempty"`          // Extend authentication token validity when used
 	AuthTokenMaxAgeSeconds           *int                       `json:"auth_token_max_age_seconds,omitempty"`           // Auth Token Max Age Seconds
 	AuthenticationMethodName         string                     `json:"authentication_method_name"`                     // Authentication Method Name
-	AuthenticationMethodType         AuthenticationMethodType   `json:"authentication_method_type"`                     // An enumeration.
+	AuthenticationMethodType         AuthenticationMethodType   `json:"authentication_method_type"`                     // Values: internal: Platform auth (password, google oauth etc.).
 	AutoJoinTeamId                   *string                    `json:"auto_join_team_id,omitempty"`                    // Deprecated; always null. Teams are being sunset, so this value is ignored on writes and always returned as null.
 	AutoJoinUserGroupId              *string                    `json:"auto_join_user_group_id,omitempty"`              // Automatically add users to a group, when user signs up using this authentication method
 	LinkedDomains                    *[]LinkedDomainIn          `json:"linked_domains,omitempty"`                       // Linked Domains
@@ -145,7 +145,7 @@ type AccountAuthenticationMethodCreateOut struct {
 	AuthenticationMethodEnabled      bool                          `json:"authentication_method_enabled"`                  // If true, authentication method can be used to access account/projects in account. If false, authentication method can still be used to sign in
 	AuthenticationMethodId           string                        `json:"authentication_method_id"`                       // Authentication Method ID
 	AuthenticationMethodName         *string                       `json:"authentication_method_name,omitempty"`           // Authentication Method Name
-	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // An enumeration.
+	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // Values: internal: Platform auth (password, google oauth etc.).
 	AutoJoinTeamId                   string                        `json:"auto_join_team_id"`                              // Deprecated; always null. Teams are being sunset, so this value is ignored on writes and always returned as null.
 	AutoJoinUserGroupId              string                        `json:"auto_join_user_group_id"`                        // Automatically add users to a group, when user signs up using this authentication method
 	CreateTime                       time.Time                     `json:"create_time"`                                    // Create Time
@@ -187,7 +187,7 @@ type AccountAuthenticationMethodGetOut struct {
 	AuthenticationMethodEnabled      bool                          `json:"authentication_method_enabled"`                  // If true, authentication method can be used to access account/projects in account. If false, authentication method can still be used to sign in
 	AuthenticationMethodId           string                        `json:"authentication_method_id"`                       // Authentication Method ID
 	AuthenticationMethodName         *string                       `json:"authentication_method_name,omitempty"`           // Authentication Method Name
-	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // An enumeration.
+	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // Values: internal: Platform auth (password, google oauth etc.).
 	AutoJoinTeamId                   string                        `json:"auto_join_team_id"`                              // Deprecated; always null. Teams are being sunset, so this value is ignored on writes and always returned as null.
 	AutoJoinUserGroupId              string                        `json:"auto_join_user_group_id"`                        // Automatically add users to a group, when user signs up using this authentication method
 	CreateTime                       time.Time                     `json:"create_time"`                                    // Create Time
@@ -252,7 +252,7 @@ type AccountAuthenticationMethodUpdateOut struct {
 	AuthenticationMethodEnabled      bool                          `json:"authentication_method_enabled"`                  // If true, authentication method can be used to access account/projects in account. If false, authentication method can still be used to sign in
 	AuthenticationMethodId           string                        `json:"authentication_method_id"`                       // Authentication Method ID
 	AuthenticationMethodName         *string                       `json:"authentication_method_name,omitempty"`           // Authentication Method Name
-	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // An enumeration.
+	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // Values: internal: Platform auth (password, google oauth etc.).
 	AutoJoinTeamId                   string                        `json:"auto_join_team_id"`                              // Deprecated; always null. Teams are being sunset, so this value is ignored on writes and always returned as null.
 	AutoJoinUserGroupId              string                        `json:"auto_join_user_group_id"`                        // Automatically add users to a group, when user signs up using this authentication method
 	CreateTime                       time.Time                     `json:"create_time"`                                    // Create Time
@@ -292,7 +292,7 @@ type AuthenticationMethodOut struct {
 	AuthenticationMethodEnabled      bool                          `json:"authentication_method_enabled"`                  // If true, authentication method can be used to access account/projects in account. If false, authentication method can still be used to sign in
 	AuthenticationMethodId           string                        `json:"authentication_method_id"`                       // Authentication Method ID
 	AuthenticationMethodName         *string                       `json:"authentication_method_name,omitempty"`           // Authentication Method Name
-	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // An enumeration.
+	AuthenticationMethodType         AuthenticationMethodType      `json:"authentication_method_type"`                     // Values: internal: Platform auth (password, google oauth etc.).
 	AutoJoinTeamId                   string                        `json:"auto_join_team_id"`                              // Deprecated; always null. Teams are being sunset, so this value is ignored on writes and always returned as null.
 	AutoJoinUserGroupId              string                        `json:"auto_join_user_group_id"`                        // Automatically add users to a group, when user signs up using this authentication method
 	CreateTime                       time.Time                     `json:"create_time"`                                    // Create Time
