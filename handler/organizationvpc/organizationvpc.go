@@ -170,18 +170,20 @@ type CloudOut struct {
 
 // OrganizationVpcCreateIn OrganizationVpcCreateRequestBody
 type OrganizationVpcCreateIn struct {
-	Clouds             []CloudIn             `json:"clouds"`                 // Clouds to create this VPC in
-	DisplayName        *string               `json:"display_name,omitempty"` // User defined display name for this VPC
-	PeeringConnections []PeeringConnectionIn `json:"peering_connections"`    // List of peering connection requests for the VPC
+	Clouds              []CloudIn             `json:"clouds"`                          // Clouds to create this VPC in
+	DisplayName         *string               `json:"display_name,omitempty"`          // This field is deprecated and its value is ignored. Use organization_vpc_name instead.
+	OrganizationVpcName *string               `json:"organization_vpc_name,omitempty"` // User defined name for this organization VPC
+	PeeringConnections  []PeeringConnectionIn `json:"peering_connections"`             // List of peering connection requests for the VPC
 }
 
 // OrganizationVpcCreateOut OrganizationVpcCreateResponse
 type OrganizationVpcCreateOut struct {
 	Clouds                             []CloudOut               `json:"clouds"`                                           // Clouds or clouds to create this VPC in
 	CreateTime                         time.Time                `json:"create_time"`                                      // VPC creation timestamp
-	DisplayName                        string                   `json:"display_name"`                                     // User defined display name for this VPC
+	DisplayName                        string                   `json:"display_name"`                                     // This field is deprecated and always an empty string. Use organization_vpc_name instead.
 	OrganizationId                     string                   `json:"organization_id"`                                  // Organization ID
 	OrganizationVpcId                  string                   `json:"organization_vpc_id"`                              // Project VPC ID
+	OrganizationVpcName                string                   `json:"organization_vpc_name"`                            // Null when no name is set
 	PeeringConnections                 []PeeringConnectionOut   `json:"peering_connections"`                              // List of peering connections
 	PendingBuildOnlyPeeringConnections *string                  `json:"pending_build_only_peering_connections,omitempty"` // VPC rebuild is scheduled
 	State                              OrganizationVpcStateType `json:"state"`                                            // Project VPC state
@@ -192,9 +194,10 @@ type OrganizationVpcCreateOut struct {
 type OrganizationVpcDeleteOut struct {
 	Clouds                             []CloudOut               `json:"clouds"`                                           // Clouds or clouds to create this VPC in
 	CreateTime                         time.Time                `json:"create_time"`                                      // VPC creation timestamp
-	DisplayName                        string                   `json:"display_name"`                                     // User defined display name for this VPC
+	DisplayName                        string                   `json:"display_name"`                                     // This field is deprecated and always an empty string. Use organization_vpc_name instead.
 	OrganizationId                     string                   `json:"organization_id"`                                  // Organization ID
 	OrganizationVpcId                  string                   `json:"organization_vpc_id"`                              // Project VPC ID
+	OrganizationVpcName                string                   `json:"organization_vpc_name"`                            // Null when no name is set
 	PeeringConnections                 []PeeringConnectionOut   `json:"peering_connections"`                              // List of peering connections
 	PendingBuildOnlyPeeringConnections *string                  `json:"pending_build_only_peering_connections,omitempty"` // VPC rebuild is scheduled
 	State                              OrganizationVpcStateType `json:"state"`                                            // Project VPC state
@@ -205,9 +208,10 @@ type OrganizationVpcDeleteOut struct {
 type OrganizationVpcGetOut struct {
 	Clouds                             []CloudOut                               `json:"clouds"`                                           // Clouds or clouds to create this VPC in
 	CreateTime                         time.Time                                `json:"create_time"`                                      // VPC creation timestamp
-	DisplayName                        string                                   `json:"display_name"`                                     // User defined display name for this VPC
+	DisplayName                        string                                   `json:"display_name"`                                     // This field is deprecated and always an empty string. Use organization_vpc_name instead.
 	OrganizationId                     string                                   `json:"organization_id"`                                  // Organization ID
 	OrganizationVpcId                  string                                   `json:"organization_vpc_id"`                              // Project VPC ID
+	OrganizationVpcName                string                                   `json:"organization_vpc_name"`                            // Null when no name is set
 	PeeringConnections                 []OrganizationVpcGetPeeringConnectionOut `json:"peering_connections"`                              // List of peering connections
 	PendingBuildOnlyPeeringConnections *string                                  `json:"pending_build_only_peering_connections,omitempty"` // VPC rebuild is scheduled
 	State                              OrganizationVpcStateType                 `json:"state"`                                            // Project VPC state
@@ -325,16 +329,18 @@ func OrganizationVpcStateTypeChoices() []string {
 
 // OrganizationVpcUpdateIn OrganizationVpcUpdateRequestBody
 type OrganizationVpcUpdateIn struct {
-	DisplayName *string `json:"display_name,omitempty"` // User defined display name for this VPC
+	DisplayName         *string `json:"display_name,omitempty"`          // This field is deprecated and its value is ignored. Use organization_vpc_name instead.
+	OrganizationVpcName *string `json:"organization_vpc_name,omitempty"` // User defined name for this organization VPC
 }
 
 // OrganizationVpcUpdateOut OrganizationVpcUpdateResponse
 type OrganizationVpcUpdateOut struct {
 	Clouds                             []CloudOut               `json:"clouds"`                                           // Clouds or clouds to create this VPC in
 	CreateTime                         time.Time                `json:"create_time"`                                      // VPC creation timestamp
-	DisplayName                        string                   `json:"display_name"`                                     // User defined display name for this VPC
+	DisplayName                        string                   `json:"display_name"`                                     // This field is deprecated and always an empty string. Use organization_vpc_name instead.
 	OrganizationId                     string                   `json:"organization_id"`                                  // Organization ID
 	OrganizationVpcId                  string                   `json:"organization_vpc_id"`                              // Project VPC ID
+	OrganizationVpcName                string                   `json:"organization_vpc_name"`                            // Null when no name is set
 	PeeringConnections                 []PeeringConnectionOut   `json:"peering_connections"`                              // List of peering connections
 	PendingBuildOnlyPeeringConnections *string                  `json:"pending_build_only_peering_connections,omitempty"` // VPC rebuild is scheduled
 	State                              OrganizationVpcStateType `json:"state"`                                            // Project VPC state
@@ -382,13 +388,14 @@ type StateInfoOut struct {
 	Warnings []WarningOut `json:"warnings,omitempty"` // List of warnings if any
 }
 type VpcOut struct {
-	Clouds            []CloudOut   `json:"clouds"`              // Clouds or clouds to create this VPC in
-	CreateTime        time.Time    `json:"create_time"`         // VPC creation timestamp
-	DisplayName       string       `json:"display_name"`        // User defined display name for this VPC
-	OrganizationId    string       `json:"organization_id"`     // Organization ID
-	OrganizationVpcId string       `json:"organization_vpc_id"` // Project VPC ID
-	State             VpcStateType `json:"state"`               // Project VPC state
-	UpdateTime        time.Time    `json:"update_time"`         // Timestamp of last change to VPC
+	Clouds              []CloudOut   `json:"clouds"`                // Clouds or clouds to create this VPC in
+	CreateTime          time.Time    `json:"create_time"`           // VPC creation timestamp
+	DisplayName         string       `json:"display_name"`          // This field is deprecated and always an empty string. Use organization_vpc_name instead.
+	OrganizationId      string       `json:"organization_id"`       // Organization ID
+	OrganizationVpcId   string       `json:"organization_vpc_id"`   // Project VPC ID
+	OrganizationVpcName string       `json:"organization_vpc_name"` // Null when no name is set
+	State               VpcStateType `json:"state"`                 // Project VPC state
+	UpdateTime          time.Time    `json:"update_time"`           // Timestamp of last change to VPC
 }
 type VpcPeeringConnectionStateType string
 
